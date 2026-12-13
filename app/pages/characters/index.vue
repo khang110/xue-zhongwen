@@ -31,9 +31,7 @@ const filtered = computed(() => {
   <div class="flex flex-col gap-6 pt-6">
     <div class="max-w-[640px]">
       <h1 class="font-heading text-[44px] font-bold text-ink-800">Chữ Hán đã học</h1>
-      <p class="mt-2 text-ink-500">
-        {{ entries.length }} chữ duy nhất, tách từ {{ totalVocabCount }} từ vựng. Mỗi chữ gom mọi từ chứa nó, bất kể thuộc bài nào — bấm một chữ để luyện viết.
-      </p>
+      <p class="mt-2 text-ink-500">{{ entries.length }} chữ từ {{ totalVocabCount }} từ vựng. Bấm một chữ để xem thứ tự nét và luyện viết.</p>
     </div>
 
     <input

@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <article :id="`grammar-${point.id}`" class="scroll-mt-20 rounded-[32px] border border-paper-line bg-white p-7">
+  <article :id="`grammar-${point.id}`" class="scroll-mt-36 rounded-[32px] border border-paper-line bg-white p-7">
     <header class="flex items-center gap-3.5">
       <span class="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-seal-100 font-heading text-seal-800">{{ point.order }}</span>
       <h3 class="font-hanzi text-[28px] font-bold text-ink-800">{{ point.pattern }}</h3>

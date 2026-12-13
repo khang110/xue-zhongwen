@@ -38,32 +38,22 @@ if (!selected.value && allChars.value.length) {
 <template>
   <div class="flex flex-col gap-6 pt-6">
     <div class="max-w-[640px]">
+      <NuxtLink to="/characters" class="mb-2 inline-block text-sm font-semibold text-seal-600 hover:underline">← Tất cả chữ Hán</NuxtLink>
       <h1 class="font-heading text-[44px] font-bold text-ink-800">Luyện viết</h1>
       <p class="mt-2 text-ink-500">Xem hoạt hình thứ tự nét, rồi tự viết theo ngay trong ô.</p>
     </div>
 
-    <div class="flex flex-wrap gap-1.5">
-      <button
-        type="button"
-        class="rounded-full border-[1.5px] px-3.5 py-1 text-[13px] font-semibold transition"
-        :class="lessonFilter === 'all' ? 'border-seal-600 bg-seal-600 text-paper' : 'border-paper-line text-ink-600 hover:border-seal-300'"
-        @click="lessonFilter = 'all'"
-      >
-        Tất cả
-      </button>
-      <button
-        v-for="lesson in availableLessons"
-        :key="lesson.id"
-        type="button"
-        class="rounded-full border-[1.5px] px-3.5 py-1 text-[13px] font-semibold transition"
-        :class="lessonFilter === lesson.id ? 'border-seal-600 bg-seal-600 text-paper' : 'border-paper-line text-ink-600 hover:border-seal-300'"
-        @click="lessonFilter = lesson.id"
-      >
-        Bài {{ lesson.number }}
-      </button>
-    </div>
+    <select
+      v-model="lessonFilter"
+      class="min-h-11 w-fit rounded-full border border-paper-line bg-white px-4 text-sm font-semibold text-ink-700 outline-none focus:border-seal-600"
+    >
+      <option value="all">Tất cả các bài</option>
+      <option v-for="lesson in availableLessons" :key="lesson.id" :value="lesson.id">
+        {{ lessonLabel(lesson) }} · {{ lesson.titleVi }}
+      </option>
+    </select>
 
-    <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div>
         <div class="pill-tabs mx-auto mb-4 flex w-fit">
           <button

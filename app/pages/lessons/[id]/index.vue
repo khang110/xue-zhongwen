@@ -1,49 +1,79 @@
 <script setup lang="ts">
-import { getLessonById } from '../../../data/lessons'
+import { getLessonById, lessons as allLessons } from '../../../data/lessons'
 
 const route = useRoute()
+const router = useRouter()
 const lessonId = computed(() => String(route.params.id))
 const lesson = computed(() => getLessonById(lessonId.value))
 
+// Thứ tự theo trình tự học: hội thoại → đoạn văn → từ vựng → ngữ pháp → luyện từ → bài tập
 const tabs = [
-  { key: 'vocab', label: 'Từ vựng' },
-  { key: 'quiz', label: 'Kiểm tra' },
-  { key: 'writing', label: 'Viết' },
   { key: 'dialogue', label: 'Hội thoại' },
   { key: 'reading', label: 'Đoạn văn' },
+  { key: 'vocab', label: 'Từ vựng' },
   { key: 'grammar', label: 'Ngữ pháp' },
+  { key: 'drill', label: 'Luyện tập' },
   { key: 'practice', label: 'Bài tập' }
 ] as const
 
 type TabKey = (typeof tabs)[number]['key']
-const activeTab = ref<TabKey>('vocab')
+const tabKeys = tabs.map((t) => t.key) as readonly string[]
+// Tab nằm trên URL (?tab=grammar) để tải lại trang hoặc bấm Back vẫn giữ đúng chỗ.
+// Liên kết từ trang khác (#vocab-…) mở thẳng tab Từ vựng.
+function initialTab(): TabKey {
+  const q = typeof route.query.tab === 'string' ? route.query.tab : ''
+  if (tabKeys.includes(q)) return q as TabKey
+  return route.hash.startsWith('#vocab-') ? 'vocab' : 'dialogue'
+}
+const activeTab = ref<TabKey>(initialTab())
+function selectTab(key: TabKey) {
+  activeTab.value = key
+  router.replace({ query: { ...route.query, tab: key }, hash: route.hash })
+}
+watch(lessonId, () => {
+  activeTab.value = initialTab()
+})
+const drillMode = ref<'quiz' | 'writing'>('quiz')
 
 const { getStats } = useSrsStorage()
 const stats = ref<{ learned: number; total: number; dueToday: number } | null>(null)
-const savedCount = ref(0)
-const exerciseTotal = computed(() => lesson.value?.workbookExercises.length ?? 0)
-const learnedPct = computed(() => (stats.value && stats.value.total ? stats.value.learned / stats.value.total : 0))
-const RING_C = 2 * Math.PI * 23
 
 async function loadProgress() {
   const l = lesson.value
   if (!l || l.status !== 'available') return
   try {
     stats.value = await getStats(l.vocab.map((v) => v.id))
-    const rows = await $fetch<unknown[]>('/api/workbook/progress', {
-      query: { ids: l.workbookExercises.map((e) => e.id).join(',') }
-    })
-    savedCount.value = rows.length
   } catch {
     // Tiến độ chỉ là thông tin phụ - lỗi mạng không chặn việc học.
   }
 }
-onMounted(loadProgress)
+onMounted(() => {
+  loadProgress()
+  if (route.hash.startsWith('#vocab-')) {
+    nextTick(() => document.getElementById(route.hash.slice(1))?.scrollIntoView({ block: 'center' }))
+  }
+})
 watch(lessonId, loadProgress)
 
 const useSimplifiedChars = useSimplified()
 const showPinyin = usePinyinVisible()
 const showMeaning = useMeaningVisible()
+
+// Số lượng hiện cạnh tên tab để biết trước bên trong có bao nhiêu mục.
+const tabCounts = computed<Partial<Record<TabKey, number>>>(() => ({
+  vocab: lesson.value?.vocab.length,
+  grammar: lesson.value?.grammar.length,
+  practice: lesson.value?.workbookExercises.length
+}))
+
+// Bài trước / bài sau trong cùng quyển (chỉ các bài đã có).
+const siblings = computed(() => {
+  const cur = lesson.value
+  if (!cur) return { prev: undefined, next: undefined }
+  const list = allLessons.filter((l) => bookOf(l) === bookOf(cur) && l.status === 'available')
+  const i = list.findIndex((l) => l.id === cur.id)
+  return { prev: i > 0 ? list[i - 1] : undefined, next: i >= 0 ? list[i + 1] : undefined }
+})
 
 const vocab1 = computed(() => lesson.value?.vocab.filter((v) => v.group === 'vocab1') ?? [])
 const vocab2 = computed(() => lesson.value?.vocab.filter((v) => v.group === 'vocab2') ?? [])
@@ -62,6 +92,8 @@ const readingParagraphs = computed(() => {
   const traditionalParas = reading.traditional.split('\n\n')
   const pinyinParas = reading.simplified.split('\n\n')
   return displayParas.map((text, i) => ({
+    // Đoạn đầu ngắn, không có dấu chấm câu = tên bài đọc, hiện như tiêu đề.
+    isTitle: i === 0 && displayParas.length > 1 && text.length <= 24 && !text.includes('。'),
     text,
     traditional: traditionalParas[i] ?? text,
     simplified: pinyinParas[i] ?? text,
@@ -78,59 +110,63 @@ const readingParagraphs = computed(() => {
   <div v-else-if="lesson.status === 'coming-soon'" class="rounded-xl border border-dashed border-ink-200 bg-white p-8 text-center">
     <p class="font-hanzi text-2xl text-ink-800">{{ lesson.titleTraditional }}</p>
     <p class="mt-1 text-ink-500">{{ lesson.titleVi }}</p>
-    <p class="mt-4 text-sm text-ink-400">Bài này chưa được nhập liệu, sẽ có trong phiên làm việc tiếp theo.</p>
-    <NuxtLink to="/" class="mt-4 inline-block text-sm text-seal-600 hover:underline">← Quay lại trang chủ</NuxtLink>
+    <p class="mt-4 text-sm text-ink-400">Bài này đang được soạn, bạn quay lại sau nhé. Trong lúc chờ, hãy học các bài đã có ở trang chủ.</p>
+    <NuxtLink to="/" class="mt-4 inline-block rounded-full bg-seal-600 px-5 py-2.5 text-sm font-bold text-paper hover:bg-seal-700">Về danh sách bài học</NuxtLink>
   </div>
 
-  <div v-else class="flex flex-col gap-7 pt-4">
-    <NuxtLink to="/" class="inline-flex items-center gap-1.5 self-start rounded-full px-1 py-1 text-sm font-semibold text-seal-600 transition hover:bg-seal-50">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
-      Tất cả bài học
-    </NuxtLink>
-
-    <header class="flex flex-wrap items-center gap-x-10 gap-y-6">
-      <span class="seal-mark h-[84px] w-[84px] shrink-0 border-[2.5px] border-seal-600 font-pinyin text-[40px] font-semibold text-seal-600">{{ lesson.number }}</span>
-      <div class="flex min-w-[260px] flex-1 flex-col gap-1.5">
-        <span class="kicker">Bài {{ lesson.number }} · <span class="font-pinyin normal-case tracking-normal">{{ lesson.titlePinyin }}</span></span>
-        <h1 class="font-hanzi text-[clamp(40px,6vw,64px)] font-bold leading-[1.1] text-ink-800">
-          {{ useSimplifiedChars ? lesson.titleSimplified : lesson.titleTraditional }}
+  <div v-else class="flex flex-col gap-4 pt-3">
+    <header class="flex items-center gap-3">
+      <NuxtLink
+        to="/"
+        class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-paper-line bg-white text-seal-600 transition hover:bg-seal-50"
+        title="Tất cả bài học"
+        aria-label="Về danh sách bài học"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+      </NuxtLink>
+      <div class="min-w-0 flex-1">
+        <h1 class="flex flex-wrap items-baseline gap-x-3 leading-tight">
+          <span class="font-hanzi text-[clamp(22px,3.2vw,30px)] font-bold text-ink-800">
+            {{ useSimplifiedChars ? lesson.titleSimplified : lesson.titleTraditional }}
+          </span>
+          <span class="text-sm text-ink-500">{{ lessonLabel(lesson) }} · {{ lesson.titleVi }}</span>
         </h1>
-        <span class="text-lg text-ink-500">{{ lesson.titleVi }}</span>
       </div>
-      <div v-if="stats" class="flex items-center gap-3.5 rounded-full bg-jade-100 py-3.5 pl-3.5 pr-6">
-        <svg width="56" height="56" viewBox="0 0 56 56" class="shrink-0">
-          <circle cx="28" cy="28" r="23" fill="none" stroke="#aecbbc" stroke-width="8" />
-          <circle cx="28" cy="28" r="23" fill="none" stroke="#3f6355" stroke-width="8" stroke-linecap="round" :stroke-dasharray="RING_C" :stroke-dashoffset="RING_C * (1 - learnedPct)" transform="rotate(-90 28 28)" />
-        </svg>
-        <div class="flex flex-col leading-snug">
-          <span class="font-bold text-jade-900">{{ stats.learned }}/{{ stats.total }} từ đã thuộc</span>
-          <span class="text-[13px] text-jade-800">{{ stats.dueToday }} thẻ đến hạn · {{ savedCount }}/{{ exerciseTotal }} bài tập đã lưu</span>
-        </div>
-      </div>
+      <span v-if="stats" class="hidden shrink-0 rounded-full bg-jade-100 px-3.5 py-1.5 text-sm font-bold text-jade-900 sm:inline">
+        {{ stats.learned }}/{{ stats.total }} từ đã thuộc
+      </span>
     </header>
 
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <nav class="pill-tabs">
+    <div class="sticky top-[61px] z-[9] -mx-4 flex flex-col gap-2 border-b border-paper-line/70 bg-paper/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 md:flex-row md:items-center md:justify-between">
+      <nav class="-mx-1 flex gap-1 overflow-x-auto px-1 pb-0.5" role="tablist" aria-label="Nội dung bài học">
         <button
           v-for="tab in tabs"
           :key="tab.key"
           type="button"
-          class="pill-tab"
-          :class="{ 'pill-tab--active': activeTab === tab.key }"
-          @click="activeTab = tab.key"
+          role="tab"
+          :aria-selected="activeTab === tab.key"
+          class="flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition"
+          :class="activeTab === tab.key ? 'bg-seal-600 text-paper' : 'bg-white text-ink-700 hover:text-seal-700'"
+          @click="selectTab(tab.key)"
         >
           {{ tab.label }}
+          <span
+            v-if="tabCounts[tab.key]"
+            class="rounded-full px-1.5 text-xs tabular-nums"
+            :class="activeTab === tab.key ? 'bg-white/20' : 'bg-paper text-ink-500'"
+          >{{ tabCounts[tab.key] }}</span>
         </button>
       </nav>
 
       <div
         v-if="activeTab === 'dialogue' || activeTab === 'vocab' || activeTab === 'reading' || activeTab === 'grammar' || activeTab === 'practice'"
-        class="flex gap-2"
+        class="flex shrink-0 items-center gap-2"
       >
+        <span class="text-xs text-ink-400">Hiện:</span>
         <button
-          v-if="activeTab === 'dialogue' || activeTab === 'grammar' || activeTab === 'practice'"
+          v-if="activeTab === 'dialogue' || activeTab === 'reading' || activeTab === 'grammar' || activeTab === 'practice'"
           type="button"
-          :title="showMeaning ? 'Đang hiện nghĩa - bấm để ẩn' : 'Đang ẩn nghĩa - bấm để hiện'"
+          :title="showMeaning ? 'Đang hiện nghĩa tiếng Việt - bấm để ẩn' : 'Đang ẩn nghĩa tiếng Việt - bấm để hiện'"
           class="toggle-pill"
           :class="{ 'toggle-pill--on': showMeaning }"
           @click="showMeaning = !showMeaning"
@@ -201,15 +237,17 @@ const readingParagraphs = computed(() => {
       </div>
     </section>
 
-    <section v-else-if="activeTab === 'quiz'">
-      <VocabQuizExercise :key="lesson.id" :vocab="practiceItems" />
-    </section>
-
-    <section v-else-if="activeTab === 'writing'">
-      <VocabWritingExercise :key="lesson.id" :vocab="practiceItems" />
+    <section v-else-if="activeTab === 'drill'" class="space-y-4">
+      <nav class="pill-tabs w-fit">
+        <button type="button" class="pill-tab" :class="{ 'pill-tab--active': drillMode === 'quiz' }" @click="drillMode = 'quiz'">Kiểm tra</button>
+        <button type="button" class="pill-tab" :class="{ 'pill-tab--active': drillMode === 'writing' }" @click="drillMode = 'writing'">Viết</button>
+      </nav>
+      <VocabQuizExercise v-if="drillMode === 'quiz'" :key="lesson.id" :vocab="practiceItems" />
+      <VocabWritingExercise v-else :key="lesson.id" :vocab="practiceItems" />
     </section>
 
     <section v-else-if="activeTab === 'grammar'" class="space-y-4">
+      <p v-if="!lesson.grammar.length" class="text-ink-400">Bài này chưa có điểm ngữ pháp.</p>
       <GrammarPointCard v-for="point in lesson.grammar" :key="point.id" :point="point" />
     </section>
 
@@ -218,14 +256,20 @@ const readingParagraphs = computed(() => {
         <div class="space-y-3">
           <div v-for="(para, i) in readingParagraphs" :key="i">
             <div class="flex items-start gap-2">
-              <p class="whitespace-pre-line font-hanzi text-base leading-loose text-ink-900">{{ para.text }}</p>
+              <p
+                class="whitespace-pre-line font-hanzi text-ink-900"
+                :class="para.isTitle ? 'text-xl font-bold' : 'text-base leading-loose'"
+              >{{ para.text }}</p>
               <SpeakerButton size="sm" pausable :text="para.traditional" :simplified-text="para.simplified" class="mt-2 shrink-0" />
             </div>
             <p v-if="showPinyin" class="mt-1 whitespace-pre-line font-mono-pinyin text-xs leading-relaxed text-ink-400">{{ para.pinyin }}</p>
           </div>
         </div>
-        <hr class="my-4 border-ink-100">
-        <p class="whitespace-pre-line text-sm leading-relaxed text-ink-600">{{ lesson.shortReading.vietnamese }}</p>
+        <template v-if="showMeaning">
+          <hr class="my-4 border-ink-100">
+          <p class="whitespace-pre-line text-sm leading-relaxed text-ink-600">{{ lesson.shortReading.vietnamese }}</p>
+        </template>
+        <p v-else class="mt-4 text-xs text-ink-400">Bật “Nghĩa” ở trên để xem bản dịch tiếng Việt.</p>
       </div>
       <p v-else class="text-ink-400">Bài này không có đoản văn riêng.</p>
     </section>
@@ -233,5 +277,25 @@ const readingParagraphs = computed(() => {
     <section v-else-if="activeTab === 'practice'">
       <LessonPractice :lesson="lesson" />
     </section>
+
+    <nav class="mt-6 grid gap-3 border-t border-paper-line pt-6 sm:grid-cols-2" aria-label="Chuyển bài">
+      <NuxtLink
+        v-if="siblings.prev"
+        :to="`/lessons/${siblings.prev.id}`"
+        class="rounded-[22px] border border-paper-line bg-white px-5 py-3.5 transition hover:border-seal-300"
+      >
+        <span class="block text-xs text-ink-500">← Bài trước · {{ lessonLabel(siblings.prev) }}</span>
+        <span class="block truncate font-hanzi text-lg font-semibold text-ink-800">{{ useSimplifiedChars ? siblings.prev.titleSimplified : siblings.prev.titleTraditional }}</span>
+      </NuxtLink>
+      <span v-else />
+      <NuxtLink
+        v-if="siblings.next"
+        :to="`/lessons/${siblings.next.id}`"
+        class="rounded-[22px] border border-paper-line bg-white px-5 py-3.5 text-right transition hover:border-seal-300"
+      >
+        <span class="block text-xs text-ink-500">Bài sau · {{ lessonLabel(siblings.next) }} →</span>
+        <span class="block truncate font-hanzi text-lg font-semibold text-ink-800">{{ useSimplifiedChars ? siblings.next.titleSimplified : siblings.next.titleTraditional }}</span>
+      </NuxtLink>
+    </nav>
   </div>
 </template>

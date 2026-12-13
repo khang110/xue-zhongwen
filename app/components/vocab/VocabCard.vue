@@ -12,7 +12,7 @@ const displayChar = computed(() => (useSimplifiedChars.value ? props.item.simpli
 </script>
 
 <template>
-  <article :id="`vocab-${item.id}`" class="scroll-mt-20 rounded-[32px] border border-paper-line bg-white p-[22px]">
+  <article :id="`vocab-${item.id}`" class="scroll-mt-36 rounded-[32px] border border-paper-line bg-white p-[22px]">
     <div class="flex gap-5">
       <div class="tianzige w-20 shrink-0 self-start sm:w-[104px]">
         <span class="font-hanzi text-3xl text-ink-900 sm:text-4xl">{{ displayChar }}</span>

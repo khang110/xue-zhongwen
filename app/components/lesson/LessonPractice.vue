@@ -23,7 +23,7 @@ const groups = computed(() =>
   <p v-if="!progress.ready.value" class="text-sm text-ink-400">Đang tải bài làm đã lưu…</p>
 
   <div v-else class="grid items-start gap-7 lg:grid-cols-[280px_minmax(0,1fr)]">
-    <aside class="flex flex-col gap-1.5 lg:sticky lg:top-24">
+    <aside class="flex flex-col gap-1.5 lg:sticky lg:top-36">
       <a
         v-for="(group, gi) in groups"
         :key="group.section"
@@ -51,7 +51,7 @@ const groups = computed(() =>
     </aside>
 
     <div class="min-w-0 space-y-8">
-      <div v-for="group in groups" :id="`practice-${group.section}`" :key="group.section" class="scroll-mt-24">
+      <div v-for="group in groups" :id="`practice-${group.section}`" :key="group.section" class="scroll-mt-36">
         <h2 class="kicker mb-3">
           {{ sectionHeading(group.section) }}
         </h2>

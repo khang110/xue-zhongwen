@@ -2,9 +2,14 @@ import type { VocabItem } from './vocab'
 import type { GrammarPoint } from './grammar'
 import type { Exercise } from './exercise'
 
+/** Quyển giáo trình: B3 = 當代中文課程 3, B4 = 當代中文課程 4 */
+export type BookId = 'B3' | 'B4'
+
 export interface LessonMeta {
-  /** vd "L1" */
+  /** vd "L1" (quyển 3) hoặc "B4-L1" (quyển 4) */
   id: string
+  /** quyển chứa bài này; bỏ trống = quyển 3 (các bài L1–L12 viết trước khi có quyển 4) */
+  book?: BookId
   number: number
   titleTraditional: string
   titleSimplified: string

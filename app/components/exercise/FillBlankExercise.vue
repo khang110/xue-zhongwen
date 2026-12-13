@@ -15,6 +15,12 @@ const promptPinyin = computed(() => (props.exercise.prompt ? toPinyinText(props.
 const wordBankPinyin = computed(() => (props.exercise.wordBank ?? []).map((w) => toPinyinText(w)))
 const blanks = computed(() => [...props.exercise.blanks].sort((a, b) => a.index - b.index))
 
+/** Ô nhập rộng theo độ dài đáp án (câu trả lời mở dài hơn từ đơn); tối đa 100% dòng. */
+function blankWidth(i: number): string {
+  const longest = Math.max(0, ...(blanks.value[i]?.acceptedAnswers ?? []).map((a) => [...a].length))
+  return `${Math.min(28, Math.max(6, longest * 1.05 + 2))}em`
+}
+
 const answers = ref<string[]>(blanks.value.map(() => ''))
 const checked = ref(false)
 
@@ -61,7 +67,8 @@ function isBlankCorrect(i: number): boolean {
           <input
             v-model="answers[i]"
             :disabled="checked"
-            class="mx-1 inline-block w-24 rounded border-b-2 border-ink-300 bg-paper px-1 py-0.5 text-center font-hanzi text-base outline-none focus:border-seal-500"
+            :style="{ width: blankWidth(i) }"
+            class="mx-1 inline-block max-w-full rounded border-b-2 border-ink-300 bg-paper px-1 py-0.5 text-center font-hanzi text-base outline-none focus:border-seal-500"
             :class="checked ? (isBlankCorrect(i) ? 'border-jade-500 bg-jade-50' : 'border-seal-500 bg-seal-50') : ''"
           >
         </template>

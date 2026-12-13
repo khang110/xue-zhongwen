@@ -11,6 +11,7 @@ import { listeningL9 } from './lesson-09'
 import { listeningL10 } from './lesson-10'
 import { listeningL11 } from './lesson-11'
 import { listeningL12 } from './lesson-12'
+import { listeningB4L1 } from './book4-lesson-01'
 
 /**
  * Bài tập nghe hiểu (作業本 I. Listening and Response) tách riêng khỏi các file
@@ -29,5 +30,6 @@ export const listeningExercises: Record<string, ListeningExercise[]> = {
   L9: listeningL9,
   L10: listeningL10,
   L11: listeningL11,
-  L12: listeningL12
+  L12: listeningL12,
+  'B4-L1': listeningB4L1
 }
