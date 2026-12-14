@@ -43,17 +43,17 @@ export const lesson04: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '校外教學', phraseSimplified: '校外教学', pinyin: 'xiàowài jiāoxué', meaningVi: 'chuyến dã ngoại (học tập ngoài trường)' },
-    { phraseTraditional: '碰到', phraseSimplified: '碰到', pinyin: 'pèngdào', meaningVi: 'gặp phải, tình cờ gặp' },
-    { phraseTraditional: '水煎包', phraseSimplified: '水煎包', pinyin: 'shuǐjiān bāo', meaningVi: 'bánh bao chiên (áp chảo)' },
-    { phraseTraditional: '留下來', phraseSimplified: '留下来', pinyin: 'liú xiàlái', meaningVi: 'để lại, lưu lại' },
-    { phraseTraditional: '木造', phraseSimplified: '木造', pinyin: 'mùzào', meaningVi: 'làm bằng gỗ' },
-    { phraseTraditional: '非去不可', phraseSimplified: '非去不可', pinyin: 'fēi qù bùkě', meaningVi: 'nhất định phải đến, không đi không được' },
-    { phraseTraditional: '平溪', phraseSimplified: '平溪', pinyin: 'Píngxī', meaningVi: 'Bình Khê (thị trấn ở miền bắc Đài Loan, nổi tiếng với thả đèn trời)' },
-    { phraseTraditional: '元宵節', phraseSimplified: '元宵节', pinyin: 'Yuánxiāo jié', meaningVi: 'Tết Nguyên Tiêu (ngày 15 tháng Giêng âm lịch)' },
-    { phraseTraditional: '孔廟', phraseSimplified: '孔庙', pinyin: 'Kǒngmiào', meaningVi: 'Khổng Miếu' },
-    { phraseTraditional: '鈴木', phraseSimplified: '铃木', pinyin: 'Língmù', meaningVi: 'Suzuki (họ người Nhật)' },
-    { phraseTraditional: '赤崁樓', phraseSimplified: '赤崁楼', pinyin: 'Chìkǎn Lóu', meaningVi: 'Xích Khảm Lâu (pháo đài do người Hà Lan xây ở Đài Nam thế kỷ 17)' }
+    { group: 'vocab1', phraseTraditional: '校外教學', phraseSimplified: '校外教学', pinyin: 'xiàowài jiāoxué', meaningVi: 'chuyến dã ngoại (học tập ngoài trường)' },
+    { group: 'vocab1', phraseTraditional: '碰到', phraseSimplified: '碰到', pinyin: 'pèngdào', meaningVi: 'gặp phải, tình cờ gặp' },
+    { group: 'vocab1', phraseTraditional: '水煎包', phraseSimplified: '水煎包', pinyin: 'shuǐjiān bāo', meaningVi: 'bánh bao chiên (áp chảo)' },
+    { group: 'vocab2', phraseTraditional: '留下來', phraseSimplified: '留下来', pinyin: 'liú xiàlái', meaningVi: 'để lại, lưu lại' },
+    { group: 'vocab2', phraseTraditional: '木造', phraseSimplified: '木造', pinyin: 'mùzào', meaningVi: 'làm bằng gỗ' },
+    { group: 'vocab2', phraseTraditional: '非去不可', phraseSimplified: '非去不可', pinyin: 'fēi qù bùkě', meaningVi: 'nhất định phải đến, không đi không được' },
+    { group: 'vocab1', phraseTraditional: '平溪', phraseSimplified: '平溪', pinyin: 'Píngxī', meaningVi: 'Bình Khê (thị trấn ở miền bắc Đài Loan, nổi tiếng với thả đèn trời)' },
+    { group: 'vocab1', phraseTraditional: '元宵節', phraseSimplified: '元宵节', pinyin: 'Yuánxiāo jié', meaningVi: 'Tết Nguyên Tiêu (ngày 15 tháng Giêng âm lịch)' },
+    { group: 'vocab1', phraseTraditional: '孔廟', phraseSimplified: '孔庙', pinyin: 'Kǒngmiào', meaningVi: 'Khổng Miếu' },
+    { group: 'vocab2', phraseTraditional: '鈴木', phraseSimplified: '铃木', pinyin: 'Língmù', meaningVi: 'Suzuki (họ người Nhật)' },
+    { group: 'vocab2', phraseTraditional: '赤崁樓', phraseSimplified: '赤崁楼', pinyin: 'Chìkǎn Lóu', meaningVi: 'Xích Khảm Lâu (pháo đài do người Hà Lan xây ở Đài Nam thế kỷ 17)' }
   ],
 
   vocab: [

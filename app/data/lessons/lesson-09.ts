@@ -40,21 +40,21 @@ export const lesson09: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '網購', phraseSimplified: '网购', pinyin: 'wǎnggòu', meaningVi: 'mua sắm trực tuyến' },
-    { phraseTraditional: '貨比三家不吃虧', phraseSimplified: '货比三家不吃亏', pinyin: 'huò bǐ sān jiā bù chīkuī', meaningVi: 'so giá ba nơi không thiệt' },
-    { phraseTraditional: '兩成', phraseSimplified: '两成', pinyin: 'liǎng chéng', meaningVi: '20%' },
-    { phraseTraditional: '鳳梨酥', phraseSimplified: '凤梨酥', pinyin: 'fènglí sū', meaningVi: 'bánh dứa' },
-    { phraseTraditional: '第二位', phraseSimplified: '第二位', pinyin: 'dì èr wèi', meaningVi: 'vị trí thứ hai' },
-    { phraseTraditional: '鳳梨農', phraseSimplified: '凤梨农', pinyin: 'fènglí nóng', meaningVi: 'nông dân trồng dứa' },
-    { phraseTraditional: '跑來跑去', phraseSimplified: '跑来跑去', pinyin: 'pǎolái pǎoqù', meaningVi: 'chạy đi chạy lại' },
-    { phraseTraditional: '試穿', phraseSimplified: '试穿', pinyin: 'shìchuān', meaningVi: 'mặc thử' },
-    { phraseTraditional: '按照習慣跟需要', phraseSimplified: '按照习惯跟需要', pinyin: 'ànzhào xíguàn gēn xūyào', meaningVi: 'tùy theo thói quen và nhu cầu' },
-    { phraseTraditional: '放心', phraseSimplified: '放心', pinyin: 'fàngxīn', meaningVi: 'yên tâm' },
-    { phraseTraditional: '大受歡迎', phraseSimplified: '大受欢迎', pinyin: 'dà shòu huānyíng', meaningVi: 'rất được yêu thích' },
-    { phraseTraditional: '當了鄰居', phraseSimplified: '当了邻居', pinyin: 'dāng le línjū', meaningVi: 'trở thành hàng xóm' },
-    { phraseTraditional: '行銷全世界', phraseSimplified: '行销全世界', pinyin: 'xíngxiāo quán shìjiè', meaningVi: 'tiếp thị ra khắp thế giới' },
-    { phraseTraditional: '收入不穩定', phraseSimplified: '收入不稳定', pinyin: 'shōurù bù wěndìng', meaningVi: 'thu nhập không ổn định' },
-    { phraseTraditional: '生活很辛苦', phraseSimplified: '生活很辛苦', pinyin: 'shēnghuó hěn xīnkǔ', meaningVi: 'cuộc sống rất vất vả' }
+    { group: 'vocab1', phraseTraditional: '網購', phraseSimplified: '网购', pinyin: 'wǎnggòu', meaningVi: 'mua sắm trực tuyến' },
+    { group: 'vocab1', phraseTraditional: '貨比三家不吃虧', phraseSimplified: '货比三家不吃亏', pinyin: 'huò bǐ sān jiā bù chīkuī', meaningVi: 'so giá ba nơi không thiệt' },
+    { group: 'vocab1', phraseTraditional: '兩成', phraseSimplified: '两成', pinyin: 'liǎng chéng', meaningVi: '20%' },
+    { group: 'vocab2', phraseTraditional: '鳳梨酥', phraseSimplified: '凤梨酥', pinyin: 'fènglí sū', meaningVi: 'bánh dứa' },
+    { group: 'vocab2', phraseTraditional: '第二位', phraseSimplified: '第二位', pinyin: 'dì èr wèi', meaningVi: 'vị trí thứ hai' },
+    { group: 'vocab2', phraseTraditional: '鳳梨農', phraseSimplified: '凤梨农', pinyin: 'fènglí nóng', meaningVi: 'nông dân trồng dứa' },
+    { group: 'vocab1', phraseTraditional: '跑來跑去', phraseSimplified: '跑来跑去', pinyin: 'pǎolái pǎoqù', meaningVi: 'chạy đi chạy lại' },
+    { group: 'vocab1', phraseTraditional: '試穿', phraseSimplified: '试穿', pinyin: 'shìchuān', meaningVi: 'mặc thử' },
+    { group: 'vocab1', phraseTraditional: '按照習慣跟需要', phraseSimplified: '按照习惯跟需要', pinyin: 'ànzhào xíguàn gēn xūyào', meaningVi: 'tùy theo thói quen và nhu cầu' },
+    { group: 'vocab1', phraseTraditional: '放心', phraseSimplified: '放心', pinyin: 'fàngxīn', meaningVi: 'yên tâm' },
+    { group: 'vocab2', phraseTraditional: '大受歡迎', phraseSimplified: '大受欢迎', pinyin: 'dà shòu huānyíng', meaningVi: 'rất được yêu thích' },
+    { group: 'vocab2', phraseTraditional: '當了鄰居', phraseSimplified: '当了邻居', pinyin: 'dāng le línjū', meaningVi: 'trở thành hàng xóm' },
+    { group: 'vocab2', phraseTraditional: '行銷全世界', phraseSimplified: '行销全世界', pinyin: 'xíngxiāo quán shìjiè', meaningVi: 'tiếp thị ra khắp thế giới' },
+    { group: 'vocab1', phraseTraditional: '收入不穩定', phraseSimplified: '收入不稳定', pinyin: 'shōurù bù wěndìng', meaningVi: 'thu nhập không ổn định' },
+    { group: 'vocab2', phraseTraditional: '生活很辛苦', phraseSimplified: '生活很辛苦', pinyin: 'shēnghuó hěn xīnkǔ', meaningVi: 'cuộc sống rất vất vả' }
   ],
 
   vocab: [

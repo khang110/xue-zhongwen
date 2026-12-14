@@ -44,21 +44,21 @@ export const lesson05: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '算了', phraseSimplified: '算了', pinyin: 'suàn le', meaningVi: 'thôi bỏ đi, thôi vậy' },
-    { phraseTraditional: '受歡迎', phraseSimplified: '受欢迎', pinyin: 'shòu huānyíng', meaningVi: 'được yêu thích, được ưa chuộng' },
-    { phraseTraditional: '擠滿', phraseSimplified: '挤满', pinyin: 'jǐmǎn', meaningVi: 'chật kín, đông nghịt' },
-    { phraseTraditional: '租書店', phraseSimplified: '租书店', pinyin: 'zūshū diàn', meaningVi: 'tiệm cho thuê sách' },
-    { phraseTraditional: '平板電腦', phraseSimplified: '平板电脑', pinyin: 'píngbǎn diànnǎo', meaningVi: 'máy tính bảng' },
-    { phraseTraditional: '智慧型手機', phraseSimplified: '智慧型手机', pinyin: 'zhìhuìxíng shǒujī', meaningVi: 'điện thoại thông minh' },
-    { phraseTraditional: '殺時間', phraseSimplified: '杀时间', pinyin: 'shā shíjiān', meaningVi: 'giết thời gian' },
-    { phraseTraditional: '漫畫展', phraseSimplified: '漫画展', pinyin: 'mànhuà zhǎn', meaningVi: 'triển lãm truyện tranh' },
-    { phraseTraditional: '來不及', phraseSimplified: '来不及', pinyin: 'láibùjí', meaningVi: 'không kịp' },
-    { phraseTraditional: '一模一樣', phraseSimplified: '一模一样', pinyin: 'yìmó yíyàng', meaningVi: 'giống hệt nhau' },
-    { phraseTraditional: '淺藍色', phraseSimplified: '浅蓝色', pinyin: 'qiǎn lánsè', meaningVi: 'màu xanh nhạt' },
-    { phraseTraditional: '脫掉', phraseSimplified: '脱掉', pinyin: 'tuōdiào', meaningVi: 'cởi ra (quần áo)' },
-    { phraseTraditional: '小題大作', phraseSimplified: '小题大作', pinyin: 'xiǎotí dàzuò', meaningVi: 'chuyện bé xé ra to, làm quá lên' },
-    { phraseTraditional: '推出', phraseSimplified: '推出', pinyin: 'tuīchū', meaningVi: 'tung ra, giới thiệu (sản phẩm)' },
-    { phraseTraditional: '五月天', phraseSimplified: '五月天', pinyin: 'Wǔyuètiān', meaningVi: 'Mayday (ban nhạc rock nổi tiếng của Đài Loan)' }
+    { group: 'vocab1', phraseTraditional: '算了', phraseSimplified: '算了', pinyin: 'suàn le', meaningVi: 'thôi bỏ đi, thôi vậy' },
+    { group: 'vocab1', phraseTraditional: '受歡迎', phraseSimplified: '受欢迎', pinyin: 'shòu huānyíng', meaningVi: 'được yêu thích, được ưa chuộng' },
+    { group: 'vocab1', phraseTraditional: '擠滿', phraseSimplified: '挤满', pinyin: 'jǐmǎn', meaningVi: 'chật kín, đông nghịt' },
+    { group: 'vocab1', phraseTraditional: '租書店', phraseSimplified: '租书店', pinyin: 'zūshū diàn', meaningVi: 'tiệm cho thuê sách' },
+    { group: 'vocab1', phraseTraditional: '平板電腦', phraseSimplified: '平板电脑', pinyin: 'píngbǎn diànnǎo', meaningVi: 'máy tính bảng' },
+    { group: 'vocab1', phraseTraditional: '智慧型手機', phraseSimplified: '智慧型手机', pinyin: 'zhìhuìxíng shǒujī', meaningVi: 'điện thoại thông minh' },
+    { group: 'vocab1', phraseTraditional: '殺時間', phraseSimplified: '杀时间', pinyin: 'shā shíjiān', meaningVi: 'giết thời gian' },
+    { group: 'vocab1', phraseTraditional: '漫畫展', phraseSimplified: '漫画展', pinyin: 'mànhuà zhǎn', meaningVi: 'triển lãm truyện tranh' },
+    { group: 'vocab1', phraseTraditional: '來不及', phraseSimplified: '来不及', pinyin: 'láibùjí', meaningVi: 'không kịp' },
+    { group: 'vocab2', phraseTraditional: '一模一樣', phraseSimplified: '一模一样', pinyin: 'yìmó yíyàng', meaningVi: 'giống hệt nhau' },
+    { group: 'vocab2', phraseTraditional: '淺藍色', phraseSimplified: '浅蓝色', pinyin: 'qiǎn lánsè', meaningVi: 'màu xanh nhạt' },
+    { group: 'vocab2', phraseTraditional: '脫掉', phraseSimplified: '脱掉', pinyin: 'tuōdiào', meaningVi: 'cởi ra (quần áo)' },
+    { group: 'vocab2', phraseTraditional: '小題大作', phraseSimplified: '小题大作', pinyin: 'xiǎotí dàzuò', meaningVi: 'chuyện bé xé ra to, làm quá lên' },
+    { group: 'vocab2', phraseTraditional: '推出', phraseSimplified: '推出', pinyin: 'tuīchū', meaningVi: 'tung ra, giới thiệu (sản phẩm)' },
+    { group: 'vocab1', phraseTraditional: '五月天', phraseSimplified: '五月天', pinyin: 'Wǔyuètiān', meaningVi: 'Mayday (ban nhạc rock nổi tiếng của Đài Loan)' }
   ],
 
   vocab: [

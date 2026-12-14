@@ -39,16 +39,16 @@ export const lesson12: Lesson = {
       'Con đường phục vụ người dân\n\nChú của Lý Văn Ngạn vốn là một giáo sư đại học nổi tiếng, có địa vị rất cao trong giới học thuật. Nhưng ông luôn muốn tham gia hoạt động công quyền. Ông cho rằng chỉ có chính sách tốt mới có thể mang lại hạnh phúc, cuộc sống ổn định cho người dân. Vì lý tưởng, ông từ bỏ công việc, tham gia ứng cử đại diện dân ý. Vì đầu óc minh mẫn, ăn nói giỏi, lại thường lên truyền hình nêu quan điểm về nhiều vấn đề cải cách, nên ông rất được cử tri yêu thích. Đặc biệt là những nỗ lực của ông trong cải cách giáo dục và chế độ hưu trí quốc dân đã giúp ông nhận được sự ủng hộ rộng rãi từ cử tri, thuận lợi tái đắc cử liên tiếp bốn nhiệm kỳ.\n\nTuy nhiên, trong kỳ trước, dù tỷ lệ ủng hộ của ông luôn cao nhất trong số các ứng viên, cuối cùng ông lại không trúng cử. Ông cảm thấy rất thất vọng. Ông vốn nghĩ rằng những cử tri trung dung sẽ dành phiếu cho mình, không ngờ tỷ lệ phiếu bầu không như dự kiến. Vợ ông thấy ông buồn bã như vậy, đề nghị ông tạm thời về quê nghỉ ngơi một thời gian, rồi tính tiếp bước tiếp theo.\n\nSau khi về quê, vì hình ảnh hoạt động công quyền trước đây tốt, mọi việc lớn nhỏ trong làng đều tìm ông để bàn bạc, ông cũng tận dụng hết mức các mối quan hệ và nguồn lực của mình để giúp đỡ không ít gia đình khó khăn. Không lâu sau, có một ông chủ nhà xuất bản muốn nghỉ hưu, nhưng con cái không muốn tiếp quản. Ông chủ đã tìm đến chú của Lý Văn Ngạn. Sau khi cân nhắc, chú đồng ý mua lại nhà xuất bản, đồng thời mở một hiệu sách ở quê. Ông đi khắp nơi mời những người quen biết quyên sách cũ, quyên tiền, thậm chí mời sinh viên đại học sau giờ học đến dạy tiếng Anh miễn phí cho trẻ em. Ngoài ra, ông còn giúp nông dân nhỏ bán nông sản hữu cơ trong hiệu sách, lấy tiền kiếm được làm kinh phí cho lớp tiếng Anh.\n\nNgày tháng tuy trôi qua đầy ý nghĩa, chú cũng rất hài lòng với cuộc sống hiện tại, nhưng khi kỳ bầu cử mới ngày càng đến gần, chú cũng bắt đầu cân nhắc có nên ra ứng cử đại diện dân ý thêm lần nữa hay không. Có lẽ quay lại con đường cũ, có quyền lực, ông sẽ có thể phục vụ nhiều người hơn. Nhưng cũng có lẽ rời xa con đường đó, rời xa thành phố, lý tưởng phục vụ mọi người của ông sẽ dễ thực hiện hơn. Ai mà biết được?'
   },
   phrases: [
-    { phraseTraditional: '只不過…而已', phraseSimplified: '只不过…而已', pinyin: 'zhǐ búguò…éryǐ', meaningVi: 'chỉ là… thôi mà' },
-    { phraseTraditional: '對…熱衷', phraseSimplified: '对…热衷', pinyin: 'duì…rèzhōng', meaningVi: 'nhiệt tình/say mê với…' },
-    { phraseTraditional: '表達意見', phraseSimplified: '表达意见', pinyin: 'biǎodá yìjiàn', meaningVi: 'bày tỏ ý kiến' },
-    { phraseTraditional: '按照規定', phraseSimplified: '按照规定', pinyin: 'ànzhào guīdìng', meaningVi: 'theo quy định' },
-    { phraseTraditional: '難道…嗎', phraseSimplified: '难道…吗', pinyin: 'nándào…ma', meaningVi: 'chẳng lẽ… à' },
-    { phraseTraditional: '滿二十歲', phraseSimplified: '满二十岁', pinyin: 'mǎn èrshí suì', meaningVi: 'vừa tròn hai mươi tuổi' },
-    { phraseTraditional: '為人民服務', phraseSimplified: '为人民服务', pinyin: 'wèi rénmín fúwù', meaningVi: 'phục vụ người dân' },
-    { phraseTraditional: '在…方面', phraseSimplified: '在…方面', pinyin: 'zài…fāngmiàn', meaningVi: 'về mặt/phương diện…' },
-    { phraseTraditional: '得票率', phraseSimplified: '得票率', pinyin: 'dépiàolǜ', meaningVi: 'tỷ lệ phiếu bầu' },
-    { phraseTraditional: '暫時先回鄉下老家', phraseSimplified: '暂时先回乡下老家', pinyin: 'zànshí xiān huí xiāngxià lǎojiā', meaningVi: 'tạm thời về quê nhà trước' }
+    { group: 'vocab1', phraseTraditional: '只不過…而已', phraseSimplified: '只不过…而已', pinyin: 'zhǐ búguò…éryǐ', meaningVi: 'chỉ là… thôi mà' },
+    { group: 'vocab1', phraseTraditional: '對…熱衷', phraseSimplified: '对…热衷', pinyin: 'duì…rèzhōng', meaningVi: 'nhiệt tình/say mê với…' },
+    { group: 'vocab1', phraseTraditional: '表達意見', phraseSimplified: '表达意见', pinyin: 'biǎodá yìjiàn', meaningVi: 'bày tỏ ý kiến' },
+    { group: 'vocab1', phraseTraditional: '按照規定', phraseSimplified: '按照规定', pinyin: 'ànzhào guīdìng', meaningVi: 'theo quy định' },
+    { group: 'vocab1', phraseTraditional: '難道…嗎', phraseSimplified: '难道…吗', pinyin: 'nándào…ma', meaningVi: 'chẳng lẽ… à' },
+    { group: 'vocab1', phraseTraditional: '滿二十歲', phraseSimplified: '满二十岁', pinyin: 'mǎn èrshí suì', meaningVi: 'vừa tròn hai mươi tuổi' },
+    { group: 'vocab1', phraseTraditional: '為人民服務', phraseSimplified: '为人民服务', pinyin: 'wèi rénmín fúwù', meaningVi: 'phục vụ người dân' },
+    { group: 'vocab1', phraseTraditional: '在…方面', phraseSimplified: '在…方面', pinyin: 'zài…fāngmiàn', meaningVi: 'về mặt/phương diện…' },
+    { group: 'vocab2', phraseTraditional: '得票率', phraseSimplified: '得票率', pinyin: 'dépiàolǜ', meaningVi: 'tỷ lệ phiếu bầu' },
+    { group: 'vocab2', phraseTraditional: '暫時先回鄉下老家', phraseSimplified: '暂时先回乡下老家', pinyin: 'zànshí xiān huí xiāngxià lǎojiā', meaningVi: 'tạm thời về quê nhà trước' }
   ],
   vocab: [
     { id: 'L12-001', lessonId: 'L12', order: 1, group: 'vocab1', traditional: '投票', simplified: '投票', pinyin: 'tóupiào', wordClass: ['V-sep'], meaningVi: 'bỏ phiếu', meaningEn: 'to vote', examples: [{ traditional: '我今年滿二十歲，可以去投票了。', simplified: '我今年满二十岁，可以去投票了。', vietnamese: 'Năm nay mình đủ hai mươi tuổi, có thể đi bỏ phiếu rồi.' }] },

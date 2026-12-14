@@ -33,6 +33,10 @@ export default defineNuxtConfig({
   nitro: {
     experimental: {
       database: false
+    },
+    // node:sqlite là module built-in của Node, bundler không resolve được -> giữ nguyên làm external.
+    rollupConfig: {
+      external: ['node:sqlite']
     }
   }
 })

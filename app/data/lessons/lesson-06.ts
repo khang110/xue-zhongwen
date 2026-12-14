@@ -49,21 +49,21 @@ export const lesson06: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '摘下來', phraseSimplified: '摘下来', pinyin: 'zhāi xiàlái', meaningVi: 'hái xuống' },
-    { phraseTraditional: '做不動', phraseSimplified: '做不动', pinyin: 'zuò bú dòng', meaningVi: 'không còn sức làm (do già yếu)' },
-    { phraseTraditional: '基因改造', phraseSimplified: '基因改造', pinyin: 'jīyīn gǎizào', meaningVi: 'biến đổi gen (GMO)' },
-    { phraseTraditional: '忙得過來', phraseSimplified: '忙得过来', pinyin: 'máng de guòlái', meaningVi: 'bận mà vẫn xoay xở kịp' },
-    { phraseTraditional: '開玩笑', phraseSimplified: '开玩笑', pinyin: 'kāi wánxiào', meaningVi: 'nói đùa, giỡn chơi' },
-    { phraseTraditional: '看天吃飯', phraseSimplified: '看天吃饭', pinyin: 'kàntiān chīfàn', meaningVi: 'sống nhờ trời, thu nhập bấp bênh theo thời tiết' },
-    { phraseTraditional: '出問題', phraseSimplified: '出问题', pinyin: 'chū wèntí', meaningVi: 'gặp vấn đề, trục trặc' },
-    { phraseTraditional: '一方面…一方面', phraseSimplified: '一方面…一方面', pinyin: 'yì fāngmiàn… yì fāngmiàn', meaningVi: 'một mặt… mặt khác…' },
-    { phraseTraditional: '社會地位', phraseSimplified: '社会地位', pinyin: 'shèhuì dìwèi', meaningVi: 'địa vị / vị thế xã hội' },
-    { phraseTraditional: '貴得不得了', phraseSimplified: '贵得不得了', pinyin: 'guì de bùdéliǎo', meaningVi: 'đắt kinh khủng' },
-    { phraseTraditional: '天然堆肥', phraseSimplified: '天然堆肥', pinyin: 'tiānrán duīféi', meaningVi: 'phân bón hữu cơ tự nhiên' },
-    { phraseTraditional: '隨便坐', phraseSimplified: '随便坐', pinyin: 'suíbiàn zuò', meaningVi: 'ngồi tùy ý, cứ tự nhiên' },
-    { phraseTraditional: '小農', phraseSimplified: '小农', pinyin: 'xiǎonóng', meaningVi: 'tiểu nông, nông dân quy mô nhỏ' },
-    { phraseTraditional: '盡量', phraseSimplified: '尽量', pinyin: 'jìnliàng', meaningVi: 'cố gắng hết sức' },
-    { phraseTraditional: '友善對待', phraseSimplified: '友善对待', pinyin: 'yǒushàn duìdài', meaningVi: 'đối xử thân thiện' }
+    { group: 'vocab1', phraseTraditional: '摘下來', phraseSimplified: '摘下来', pinyin: 'zhāi xiàlái', meaningVi: 'hái xuống' },
+    { group: 'vocab1', phraseTraditional: '做不動', phraseSimplified: '做不动', pinyin: 'zuò bú dòng', meaningVi: 'không còn sức làm (do già yếu)' },
+    { group: 'vocab1', phraseTraditional: '基因改造', phraseSimplified: '基因改造', pinyin: 'jīyīn gǎizào', meaningVi: 'biến đổi gen (GMO)' },
+    { group: 'vocab1', phraseTraditional: '忙得過來', phraseSimplified: '忙得过来', pinyin: 'máng de guòlái', meaningVi: 'bận mà vẫn xoay xở kịp' },
+    { group: 'vocab1', phraseTraditional: '開玩笑', phraseSimplified: '开玩笑', pinyin: 'kāi wánxiào', meaningVi: 'nói đùa, giỡn chơi' },
+    { group: 'vocab1', phraseTraditional: '看天吃飯', phraseSimplified: '看天吃饭', pinyin: 'kàntiān chīfàn', meaningVi: 'sống nhờ trời, thu nhập bấp bênh theo thời tiết' },
+    { group: 'vocab1', phraseTraditional: '出問題', phraseSimplified: '出问题', pinyin: 'chū wèntí', meaningVi: 'gặp vấn đề, trục trặc' },
+    { group: 'vocab1', phraseTraditional: '一方面…一方面', phraseSimplified: '一方面…一方面', pinyin: 'yì fāngmiàn… yì fāngmiàn', meaningVi: 'một mặt… mặt khác…' },
+    { group: 'vocab1', phraseTraditional: '社會地位', phraseSimplified: '社会地位', pinyin: 'shèhuì dìwèi', meaningVi: 'địa vị / vị thế xã hội' },
+    { group: 'vocab1', phraseTraditional: '貴得不得了', phraseSimplified: '贵得不得了', pinyin: 'guì de bùdéliǎo', meaningVi: 'đắt kinh khủng' },
+    { group: 'vocab1', phraseTraditional: '天然堆肥', phraseSimplified: '天然堆肥', pinyin: 'tiānrán duīféi', meaningVi: 'phân bón hữu cơ tự nhiên' },
+    { group: 'vocab1', phraseTraditional: '隨便坐', phraseSimplified: '随便坐', pinyin: 'suíbiàn zuò', meaningVi: 'ngồi tùy ý, cứ tự nhiên' },
+    { group: 'vocab2', phraseTraditional: '小農', phraseSimplified: '小农', pinyin: 'xiǎonóng', meaningVi: 'tiểu nông, nông dân quy mô nhỏ' },
+    { group: 'vocab2', phraseTraditional: '盡量', phraseSimplified: '尽量', pinyin: 'jìnliàng', meaningVi: 'cố gắng hết sức' },
+    { group: 'vocab2', phraseTraditional: '友善對待', phraseSimplified: '友善对待', pinyin: 'yǒushàn duìdài', meaningVi: 'đối xử thân thiện' }
   ],
 
   vocab: [

@@ -35,6 +35,8 @@ export interface ShortReading {
 }
 
 export interface Phrase {
+  /** thuộc 生詞一 (hội thoại) hay 生詞二 (đoản văn); bỏ trống thì hiện chung một danh sách */
+  group?: 'vocab1' | 'vocab2'
   phraseTraditional: string
   phraseSimplified: string
   pinyin: string

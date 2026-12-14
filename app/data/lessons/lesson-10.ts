@@ -47,21 +47,21 @@ export const lesson10: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '微整型', phraseSimplified: '微整型', pinyin: 'wéi zhěngxíng', meaningVi: 'phẫu thuật thẩm mỹ nhỏ, chỉnh hình nhẹ' },
-    { phraseTraditional: '數一數二', phraseSimplified: '数一数二', pinyin: 'shǔyī shǔ\'èr', meaningVi: 'đứng đầu, hàng đầu' },
-    { phraseTraditional: '人際關係', phraseSimplified: '人际关系', pinyin: 'rénjì guānxì', meaningVi: 'quan hệ giữa người với người' },
-    { phraseTraditional: '動不動就', phraseSimplified: '动不动就', pinyin: 'dòng bú dòng jiù', meaningVi: 'động một tí là, hễ tí là' },
-    { phraseTraditional: '找回', phraseSimplified: '找回', pinyin: 'zhǎo huí', meaningVi: 'tìm lại được' },
-    { phraseTraditional: '出車禍', phraseSimplified: '出车祸', pinyin: 'chū chēhuò', meaningVi: 'gặp tai nạn xe' },
-    { phraseTraditional: '趕時間', phraseSimplified: '赶时间', pinyin: 'gǎn shíjiān', meaningVi: 'vội thời gian, gấp gáp' },
-    { phraseTraditional: '撞倒', phraseSimplified: '撞倒', pinyin: 'zhuàng dǎo', meaningVi: 'tông ngã' },
-    { phraseTraditional: '救護車', phraseSimplified: '救护车', pinyin: 'jiùhùchē', meaningVi: 'xe cứu thương' },
-    { phraseTraditional: '照X光', phraseSimplified: '照X光', pinyin: 'zhào X guāng', meaningVi: 'chụp X-quang' },
-    { phraseTraditional: '動手術', phraseSimplified: '动手术', pinyin: 'dòng shǒushù', meaningVi: 'tiến hành phẫu thuật' },
-    { phraseTraditional: '痛得要命', phraseSimplified: '痛得要命', pinyin: 'tòng de yàomìng', meaningVi: 'đau chết đi được' },
-    { phraseTraditional: '打止痛針', phraseSimplified: '打止痛针', pinyin: 'dǎ zhǐtòng zhēn', meaningVi: 'tiêm thuốc giảm đau' },
-    { phraseTraditional: '像媽媽一樣地照顧', phraseSimplified: '像妈妈一样地照顾', pinyin: 'xiàng māma yíyàng de zhàogù', meaningVi: 'chăm sóc như mẹ' },
-    { phraseTraditional: '找回自信', phraseSimplified: '找回自信', pinyin: 'zhǎo huí zìxìn', meaningVi: 'tìm lại sự tự tin' }
+    { group: 'vocab2', phraseTraditional: '微整型', phraseSimplified: '微整型', pinyin: 'wéi zhěngxíng', meaningVi: 'phẫu thuật thẩm mỹ nhỏ, chỉnh hình nhẹ' },
+    { group: 'vocab2', phraseTraditional: '數一數二', phraseSimplified: '数一数二', pinyin: 'shǔyī shǔ\'èr', meaningVi: 'đứng đầu, hàng đầu' },
+    { group: 'vocab2', phraseTraditional: '人際關係', phraseSimplified: '人际关系', pinyin: 'rénjì guānxì', meaningVi: 'quan hệ giữa người với người' },
+    { group: 'vocab2', phraseTraditional: '動不動就', phraseSimplified: '动不动就', pinyin: 'dòng bú dòng jiù', meaningVi: 'động một tí là, hễ tí là' },
+    { group: 'vocab2', phraseTraditional: '找回', phraseSimplified: '找回', pinyin: 'zhǎo huí', meaningVi: 'tìm lại được' },
+    { group: 'vocab1', phraseTraditional: '出車禍', phraseSimplified: '出车祸', pinyin: 'chū chēhuò', meaningVi: 'gặp tai nạn xe' },
+    { group: 'vocab1', phraseTraditional: '趕時間', phraseSimplified: '赶时间', pinyin: 'gǎn shíjiān', meaningVi: 'vội thời gian, gấp gáp' },
+    { group: 'vocab1', phraseTraditional: '撞倒', phraseSimplified: '撞倒', pinyin: 'zhuàng dǎo', meaningVi: 'tông ngã' },
+    { group: 'vocab1', phraseTraditional: '救護車', phraseSimplified: '救护车', pinyin: 'jiùhùchē', meaningVi: 'xe cứu thương' },
+    { group: 'vocab1', phraseTraditional: '照X光', phraseSimplified: '照X光', pinyin: 'zhào X guāng', meaningVi: 'chụp X-quang' },
+    { group: 'vocab1', phraseTraditional: '動手術', phraseSimplified: '动手术', pinyin: 'dòng shǒushù', meaningVi: 'tiến hành phẫu thuật' },
+    { group: 'vocab1', phraseTraditional: '痛得要命', phraseSimplified: '痛得要命', pinyin: 'tòng de yàomìng', meaningVi: 'đau chết đi được' },
+    { group: 'vocab1', phraseTraditional: '打止痛針', phraseSimplified: '打止痛针', pinyin: 'dǎ zhǐtòng zhēn', meaningVi: 'tiêm thuốc giảm đau' },
+    { group: 'vocab1', phraseTraditional: '像媽媽一樣地照顧', phraseSimplified: '像妈妈一样地照顾', pinyin: 'xiàng māma yíyàng de zhàogù', meaningVi: 'chăm sóc như mẹ' },
+    { group: 'vocab2', phraseTraditional: '找回自信', phraseSimplified: '找回自信', pinyin: 'zhǎo huí zìxìn', meaningVi: 'tìm lại sự tự tin' }
   ],
 
   vocab: [

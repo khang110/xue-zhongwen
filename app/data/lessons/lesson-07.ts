@@ -44,21 +44,21 @@ export const lesson07: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '跌倒', phraseSimplified: '跌倒', pinyin: 'diédǎo', meaningVi: 'ngã, té' },
-    { phraseTraditional: '當成', phraseSimplified: '当成', pinyin: 'dāngchéng', meaningVi: 'coi như, xem như' },
-    { phraseTraditional: '忍不住', phraseSimplified: '忍不住', pinyin: 'rěn bú zhù', meaningVi: 'không kìm được, không nhịn được' },
-    { phraseTraditional: '風雲人物', phraseSimplified: '风云人物', pinyin: 'fēngyún rénwù', meaningVi: 'nhân vật nổi bật, ngôi sao' },
-    { phraseTraditional: '下決心', phraseSimplified: '下决心', pinyin: 'xià juéxīn', meaningVi: 'quyết tâm, hạ quyết tâm' },
-    { phraseTraditional: '各V各的', phraseSimplified: '各V各的', pinyin: 'gè V gè de', meaningVi: 'ai làm việc nấy, mạnh ai nấy làm' },
-    { phraseTraditional: '說不完的話', phraseSimplified: '说不完的话', pinyin: 'shuō bù wán de huà', meaningVi: 'nói mãi không hết chuyện' },
-    { phraseTraditional: '熱熱鬧鬧', phraseSimplified: '热热闹闹', pinyin: 'rèrènàonào', meaningVi: 'náo nhiệt, vui vẻ rộn ràng' },
-    { phraseTraditional: '單身貴族', phraseSimplified: '单身贵族', pinyin: 'dānshēn guìzú', meaningVi: '"quý tộc độc thân" (người độc thân, có điều kiện tốt)' },
-    { phraseTraditional: '養不起', phraseSimplified: '养不起', pinyin: 'yǎng bù qǐ', meaningVi: 'nuôi không nổi' },
-    { phraseTraditional: '下不了決心', phraseSimplified: '下不了决心', pinyin: 'xià bùliǎo juéxīn', meaningVi: 'không quyết tâm được' },
-    { phraseTraditional: '身邊有個伴', phraseSimplified: '身边有个伴', pinyin: 'shēnbiān yǒu ge bàn', meaningVi: 'bên cạnh có người đồng hành' },
-    { phraseTraditional: '比家人還親', phraseSimplified: '比家人还亲', pinyin: 'bǐ jiārén hái qīn', meaningVi: 'còn thân hơn cả người nhà' },
-    { phraseTraditional: '人最好的朋友', phraseSimplified: '人最好的朋友', pinyin: 'rén zuì hǎo de péngyǒu', meaningVi: 'người bạn tốt nhất của con người' },
-    { phraseTraditional: '整天亂叫', phraseSimplified: '整天乱叫', pinyin: 'zhěngtiān luàn jiào', meaningVi: 'sủa bậy cả ngày' }
+    { group: 'vocab1', phraseTraditional: '跌倒', phraseSimplified: '跌倒', pinyin: 'diédǎo', meaningVi: 'ngã, té' },
+    { group: 'vocab1', phraseTraditional: '當成', phraseSimplified: '当成', pinyin: 'dāngchéng', meaningVi: 'coi như, xem như' },
+    { group: 'vocab1', phraseTraditional: '忍不住', phraseSimplified: '忍不住', pinyin: 'rěn bú zhù', meaningVi: 'không kìm được, không nhịn được' },
+    { group: 'vocab2', phraseTraditional: '風雲人物', phraseSimplified: '风云人物', pinyin: 'fēngyún rénwù', meaningVi: 'nhân vật nổi bật, ngôi sao' },
+    { group: 'vocab2', phraseTraditional: '下決心', phraseSimplified: '下决心', pinyin: 'xià juéxīn', meaningVi: 'quyết tâm, hạ quyết tâm' },
+    { group: 'vocab2', phraseTraditional: '各V各的', phraseSimplified: '各V各的', pinyin: 'gè V gè de', meaningVi: 'ai làm việc nấy, mạnh ai nấy làm' },
+    { group: 'vocab1', phraseTraditional: '說不完的話', phraseSimplified: '说不完的话', pinyin: 'shuō bù wán de huà', meaningVi: 'nói mãi không hết chuyện' },
+    { group: 'vocab1', phraseTraditional: '熱熱鬧鬧', phraseSimplified: '热热闹闹', pinyin: 'rèrènàonào', meaningVi: 'náo nhiệt, vui vẻ rộn ràng' },
+    { group: 'vocab2', phraseTraditional: '單身貴族', phraseSimplified: '单身贵族', pinyin: 'dānshēn guìzú', meaningVi: '"quý tộc độc thân" (người độc thân, có điều kiện tốt)' },
+    { group: 'vocab1', phraseTraditional: '養不起', phraseSimplified: '养不起', pinyin: 'yǎng bù qǐ', meaningVi: 'nuôi không nổi' },
+    { group: 'vocab2', phraseTraditional: '下不了決心', phraseSimplified: '下不了决心', pinyin: 'xià bùliǎo juéxīn', meaningVi: 'không quyết tâm được' },
+    { group: 'vocab2', phraseTraditional: '身邊有個伴', phraseSimplified: '身边有个伴', pinyin: 'shēnbiān yǒu ge bàn', meaningVi: 'bên cạnh có người đồng hành' },
+    { group: 'vocab1', phraseTraditional: '比家人還親', phraseSimplified: '比家人还亲', pinyin: 'bǐ jiārén hái qīn', meaningVi: 'còn thân hơn cả người nhà' },
+    { group: 'vocab1', phraseTraditional: '人最好的朋友', phraseSimplified: '人最好的朋友', pinyin: 'rén zuì hǎo de péngyǒu', meaningVi: 'người bạn tốt nhất của con người' },
+    { group: 'vocab1', phraseTraditional: '整天亂叫', phraseSimplified: '整天乱叫', pinyin: 'zhěngtiān luàn jiào', meaningVi: 'sủa bậy cả ngày' }
   ],
 
   vocab: [

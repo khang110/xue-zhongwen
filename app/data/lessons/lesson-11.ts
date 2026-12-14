@@ -42,16 +42,16 @@ export const lesson11: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '輪到我', phraseSimplified: '轮到我', pinyin: 'lúndào wǒ', meaningVi: 'đến lượt tôi' },
-    { phraseTraditional: '到底是怎麼回事', phraseSimplified: '到底是怎么回事', pinyin: 'dàodǐ shì zěnme huíshì', meaningVi: 'rốt cuộc là chuyện gì vậy' },
-    { phraseTraditional: '來來去去', phraseSimplified: '来来去去', pinyin: 'láilái qùqù', meaningVi: 'đến đi, ra vào (liên tục)' },
-    { phraseTraditional: '這麼說', phraseSimplified: '这么说', pinyin: 'zhème shuō', meaningVi: 'vậy thì, nói như vậy thì' },
-    { phraseTraditional: '打敗', phraseSimplified: '打败', pinyin: 'dǎbài', meaningVi: 'đánh bại' },
-    { phraseTraditional: '十七世紀初/末', phraseSimplified: '十七世纪初/末', pinyin: 'shíqī shìjì chū/mò', meaningVi: 'đầu/cuối thế kỷ 17' },
-    { phraseTraditional: '打輸', phraseSimplified: '打输', pinyin: 'dǎshū', meaningVi: 'thua trận' },
-    { phraseTraditional: '擺攤子', phraseSimplified: '摆摊子', pinyin: 'bǎi tānzi', meaningVi: 'dựng sạp hàng, bán hàng rong' },
-    { phraseTraditional: '各種各樣', phraseSimplified: '各种各样', pinyin: 'gèzhǒnggèyàng', meaningVi: 'đủ loại, muôn hình muôn vẻ' },
-    { phraseTraditional: '殖民統治', phraseSimplified: '殖民统治', pinyin: 'zhímín tǒngzhì', meaningVi: 'thống trị thuộc địa' }
+    { group: 'vocab1', phraseTraditional: '輪到我', phraseSimplified: '轮到我', pinyin: 'lúndào wǒ', meaningVi: 'đến lượt tôi' },
+    { group: 'vocab1', phraseTraditional: '到底是怎麼回事', phraseSimplified: '到底是怎么回事', pinyin: 'dàodǐ shì zěnme huíshì', meaningVi: 'rốt cuộc là chuyện gì vậy' },
+    { group: 'vocab1', phraseTraditional: '來來去去', phraseSimplified: '来来去去', pinyin: 'láilái qùqù', meaningVi: 'đến đi, ra vào (liên tục)' },
+    { group: 'vocab1', phraseTraditional: '這麼說', phraseSimplified: '这么说', pinyin: 'zhème shuō', meaningVi: 'vậy thì, nói như vậy thì' },
+    { group: 'vocab1', phraseTraditional: '打敗', phraseSimplified: '打败', pinyin: 'dǎbài', meaningVi: 'đánh bại' },
+    { group: 'vocab1', phraseTraditional: '十七世紀初/末', phraseSimplified: '十七世纪初/末', pinyin: 'shíqī shìjì chū/mò', meaningVi: 'đầu/cuối thế kỷ 17' },
+    { group: 'vocab2', phraseTraditional: '打輸', phraseSimplified: '打输', pinyin: 'dǎshū', meaningVi: 'thua trận' },
+    { group: 'vocab2', phraseTraditional: '擺攤子', phraseSimplified: '摆摊子', pinyin: 'bǎi tānzi', meaningVi: 'dựng sạp hàng, bán hàng rong' },
+    { group: 'vocab2', phraseTraditional: '各種各樣', phraseSimplified: '各种各样', pinyin: 'gèzhǒnggèyàng', meaningVi: 'đủ loại, muôn hình muôn vẻ' },
+    { group: 'vocab2', phraseTraditional: '殖民統治', phraseSimplified: '殖民统治', pinyin: 'zhímín tǒngzhì', meaningVi: 'thống trị thuộc địa' }
   ],
 
   vocab: [

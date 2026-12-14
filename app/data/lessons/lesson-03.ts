@@ -45,15 +45,15 @@ export const lesson03: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '出大太陽', phraseSimplified: '出大太阳', pinyin: 'chū dà tàiyáng', meaningVi: 'nắng chang chang, trời nắng gắt' },
-    { phraseTraditional: '颳風', phraseSimplified: '刮风', pinyin: 'guā fēng', meaningVi: 'có gió, nổi gió' },
-    { phraseTraditional: '受到', phraseSimplified: '受到', pinyin: 'shòu dào', meaningVi: 'chịu, nhận (ảnh hưởng)' },
-    { phraseTraditional: '受不了', phraseSimplified: '受不了', pinyin: 'shòu bù liǎo', meaningVi: 'không chịu nổi' },
-    { phraseTraditional: '餓死了', phraseSimplified: '饿死了', pinyin: 'è sǐle', meaningVi: 'đói chết đi được (nói phóng đại)' },
-    { phraseTraditional: '後母臉', phraseSimplified: '后母脸', pinyin: 'hòumǔ liǎn', meaningVi: 'mặt mẹ kế - ví thời tiết thất thường, khó lường' },
-    { phraseTraditional: '古時候', phraseSimplified: '古时候', pinyin: 'gǔ shíhòu', meaningVi: 'thời xưa, ngày xưa' },
-    { phraseTraditional: '趕走', phraseSimplified: '赶走', pinyin: 'gǎnzǒu', meaningVi: 'xua đuổi' },
-    { phraseTraditional: '過節', phraseSimplified: '过节', pinyin: 'guò jié', meaningVi: 'đón lễ, ăn tết' }
+    { group: 'vocab1', phraseTraditional: '出大太陽', phraseSimplified: '出大太阳', pinyin: 'chū dà tàiyáng', meaningVi: 'nắng chang chang, trời nắng gắt' },
+    { group: 'vocab1', phraseTraditional: '颳風', phraseSimplified: '刮风', pinyin: 'guā fēng', meaningVi: 'có gió, nổi gió' },
+    { group: 'vocab1', phraseTraditional: '受到', phraseSimplified: '受到', pinyin: 'shòu dào', meaningVi: 'chịu, nhận (ảnh hưởng)' },
+    { group: 'vocab1', phraseTraditional: '受不了', phraseSimplified: '受不了', pinyin: 'shòu bù liǎo', meaningVi: 'không chịu nổi' },
+    { group: 'vocab1', phraseTraditional: '餓死了', phraseSimplified: '饿死了', pinyin: 'è sǐle', meaningVi: 'đói chết đi được (nói phóng đại)' },
+    { group: 'vocab1', phraseTraditional: '後母臉', phraseSimplified: '后母脸', pinyin: 'hòumǔ liǎn', meaningVi: 'mặt mẹ kế - ví thời tiết thất thường, khó lường' },
+    { group: 'vocab2', phraseTraditional: '古時候', phraseSimplified: '古时候', pinyin: 'gǔ shíhòu', meaningVi: 'thời xưa, ngày xưa' },
+    { group: 'vocab2', phraseTraditional: '趕走', phraseSimplified: '赶走', pinyin: 'gǎnzǒu', meaningVi: 'xua đuổi' },
+    { group: 'vocab2', phraseTraditional: '過節', phraseSimplified: '过节', pinyin: 'guò jié', meaningVi: 'đón lễ, ăn tết' }
   ],
 
   vocab: [

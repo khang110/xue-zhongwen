@@ -227,16 +227,16 @@ export const lesson02: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '週年慶', phraseSimplified: '周年庆', pinyin: 'zhōunián qìng', meaningVi: 'lễ kỷ niệm thành lập (dịp khuyến mãi lớn thường niên)' },
-    { phraseTraditional: '一般來說', phraseSimplified: '一般来说', pinyin: 'yìbān láishuō', meaningVi: 'nói chung thì' },
-    { phraseTraditional: '試穿', phraseSimplified: '试穿', pinyin: 'shì chuān', meaningVi: 'mặc thử, thử đồ' },
-    { phraseTraditional: '打完折', phraseSimplified: '打完折', pinyin: 'dǎ wán zhé', meaningVi: 'sau khi giảm giá' },
-    { phraseTraditional: '弄丟', phraseSimplified: '弄丢', pinyin: 'nòng diū', meaningVi: 'làm mất, đánh mất' },
-    { phraseTraditional: '預付卡', phraseSimplified: '预付卡', pinyin: 'yùfù kǎ', meaningVi: 'thẻ SIM trả trước' },
-    { phraseTraditional: '換成', phraseSimplified: '换成', pinyin: 'huàn chéng', meaningVi: 'đổi thành' },
-    { phraseTraditional: '吃到飽', phraseSimplified: '吃到饱', pinyin: 'chī dào bǎo', meaningVi: 'dùng thoải mái không giới hạn (gói cước)' },
-    { phraseTraditional: '嚇一跳', phraseSimplified: '吓一跳', pinyin: 'xià yí tiào', meaningVi: 'giật mình, hết hồn' },
-    { phraseTraditional: '客服中心', phraseSimplified: '客服中心', pinyin: 'kèfú zhōngxīn', meaningVi: 'trung tâm chăm sóc khách hàng' }
+    { group: 'vocab1', phraseTraditional: '週年慶', phraseSimplified: '周年庆', pinyin: 'zhōunián qìng', meaningVi: 'lễ kỷ niệm thành lập (dịp khuyến mãi lớn thường niên)' },
+    { group: 'vocab1', phraseTraditional: '一般來說', phraseSimplified: '一般来说', pinyin: 'yìbān láishuō', meaningVi: 'nói chung thì' },
+    { group: 'vocab1', phraseTraditional: '試穿', phraseSimplified: '试穿', pinyin: 'shì chuān', meaningVi: 'mặc thử, thử đồ' },
+    { group: 'vocab1', phraseTraditional: '打完折', phraseSimplified: '打完折', pinyin: 'dǎ wán zhé', meaningVi: 'sau khi giảm giá' },
+    { group: 'vocab1', phraseTraditional: '弄丟', phraseSimplified: '弄丢', pinyin: 'nòng diū', meaningVi: 'làm mất, đánh mất' },
+    { group: 'vocab2', phraseTraditional: '預付卡', phraseSimplified: '预付卡', pinyin: 'yùfù kǎ', meaningVi: 'thẻ SIM trả trước' },
+    { group: 'vocab2', phraseTraditional: '換成', phraseSimplified: '换成', pinyin: 'huàn chéng', meaningVi: 'đổi thành' },
+    { group: 'vocab2', phraseTraditional: '吃到飽', phraseSimplified: '吃到饱', pinyin: 'chī dào bǎo', meaningVi: 'dùng thoải mái không giới hạn (gói cước)' },
+    { group: 'vocab2', phraseTraditional: '嚇一跳', phraseSimplified: '吓一跳', pinyin: 'xià yí tiào', meaningVi: 'giật mình, hết hồn' },
+    { group: 'vocab2', phraseTraditional: '客服中心', phraseSimplified: '客服中心', pinyin: 'kèfú zhōngxīn', meaningVi: 'trung tâm chăm sóc khách hàng' }
   ],
 
   vocab: [

@@ -188,30 +188,35 @@ export const lesson01: Lesson = {
 
   phrases: [
     {
+      group: 'vocab1',
       phraseTraditional: '差一點',
       phraseSimplified: '差一点',
       pinyin: 'chà yìdiǎn',
       meaningVi: 'suýt (nữa thì), gần như'
     },
     {
+      group: 'vocab1',
       phraseTraditional: '這樣下去',
       phraseSimplified: '这样下去',
       pinyin: 'zhèyàng xiàqù',
       meaningVi: 'cứ đà này, cứ tiếp tục như vậy'
     },
     {
+      group: 'vocab1',
       phraseTraditional: '沒辦法',
       phraseSimplified: '没办法',
       pinyin: 'méi bànfǎ',
       meaningVi: 'không còn cách nào khác, hết cách, bó tay'
     },
     {
+      group: 'vocab2',
       phraseTraditional: '考上',
       phraseSimplified: '考上',
       pinyin: 'kǎoshàng',
       meaningVi: 'thi đỗ (vào trường/ngành nào đó)'
     },
     {
+      group: 'vocab2',
       phraseTraditional: '推薦信',
       phraseSimplified: '推荐信',
       pinyin: 'tuījiàn xìn',

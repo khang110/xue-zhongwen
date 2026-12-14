@@ -44,21 +44,21 @@ export const lesson08: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '怎麼回事', phraseSimplified: '怎么回事', pinyin: 'zěnme huíshì', meaningVi: 'có chuyện gì vậy, sao vậy' },
-    { phraseTraditional: '大喊大叫', phraseSimplified: '大喊大叫', pinyin: 'dàhǎn dàjiào', meaningVi: 'la hét ầm ĩ' },
-    { phraseTraditional: '期中考', phraseSimplified: '期中考', pinyin: 'qízhōng kǎo', meaningVi: 'thi giữa kỳ' },
-    { phraseTraditional: '密集班', phraseSimplified: '密集班', pinyin: 'mìjí bān', meaningVi: 'lớp học cấp tốc' },
-    { phraseTraditional: '畢業展', phraseSimplified: '毕业展', pinyin: 'bìyè zhǎn', meaningVi: 'triển lãm tốt nghiệp' },
-    { phraseTraditional: '服裝設計', phraseSimplified: '服装设计', pinyin: 'fúzhuāng shèjì', meaningVi: 'thiết kế thời trang' },
-    { phraseTraditional: '醫學系', phraseSimplified: '医学系', pinyin: 'yīxué xì', meaningVi: 'khoa y' },
-    { phraseTraditional: '行行出狀元', phraseSimplified: '行行出状元', pinyin: 'hángháng chū zhuàngyuán', meaningVi: 'nghề nào cũng có người giỏi nhất' },
-    { phraseTraditional: '小時候', phraseSimplified: '小时候', pinyin: 'xiǎo shíhòu', meaningVi: 'hồi nhỏ' },
-    { phraseTraditional: '大開眼界', phraseSimplified: '大开眼界', pinyin: 'dàkāi yǎnjiè', meaningVi: 'mở mang tầm mắt' },
-    { phraseTraditional: '世界麵包大賽', phraseSimplified: '世界面包大赛', pinyin: 'shìjiè miànbāo dàsài', meaningVi: 'Cuộc thi bánh mì thế giới' },
-    { phraseTraditional: '睡不著覺', phraseSimplified: '睡不着觉', pinyin: 'shuì bù zháo jiào', meaningVi: 'không ngủ được' },
-    { phraseTraditional: '趁著', phraseSimplified: '趁着', pinyin: 'chènzhe', meaningVi: 'tranh thủ lúc' },
-    { phraseTraditional: '充實自己', phraseSimplified: '充实自己', pinyin: 'chōngshí zìjǐ', meaningVi: 'trau dồi bản thân' },
-    { phraseTraditional: '算了', phraseSimplified: '算了', pinyin: 'suàn le', meaningVi: 'thôi bỏ đi' }
+    { group: 'vocab1', phraseTraditional: '怎麼回事', phraseSimplified: '怎么回事', pinyin: 'zěnme huíshì', meaningVi: 'có chuyện gì vậy, sao vậy' },
+    { group: 'vocab1', phraseTraditional: '大喊大叫', phraseSimplified: '大喊大叫', pinyin: 'dàhǎn dàjiào', meaningVi: 'la hét ầm ĩ' },
+    { group: 'vocab1', phraseTraditional: '期中考', phraseSimplified: '期中考', pinyin: 'qízhōng kǎo', meaningVi: 'thi giữa kỳ' },
+    { group: 'vocab1', phraseTraditional: '密集班', phraseSimplified: '密集班', pinyin: 'mìjí bān', meaningVi: 'lớp học cấp tốc' },
+    { group: 'vocab1', phraseTraditional: '畢業展', phraseSimplified: '毕业展', pinyin: 'bìyè zhǎn', meaningVi: 'triển lãm tốt nghiệp' },
+    { group: 'vocab1', phraseTraditional: '服裝設計', phraseSimplified: '服装设计', pinyin: 'fúzhuāng shèjì', meaningVi: 'thiết kế thời trang' },
+    { group: 'vocab1', phraseTraditional: '醫學系', phraseSimplified: '医学系', pinyin: 'yīxué xì', meaningVi: 'khoa y' },
+    { group: 'vocab1', phraseTraditional: '行行出狀元', phraseSimplified: '行行出状元', pinyin: 'hángháng chū zhuàngyuán', meaningVi: 'nghề nào cũng có người giỏi nhất' },
+    { group: 'vocab2', phraseTraditional: '小時候', phraseSimplified: '小时候', pinyin: 'xiǎo shíhòu', meaningVi: 'hồi nhỏ' },
+    { group: 'vocab2', phraseTraditional: '大開眼界', phraseSimplified: '大开眼界', pinyin: 'dàkāi yǎnjiè', meaningVi: 'mở mang tầm mắt' },
+    { group: 'vocab2', phraseTraditional: '世界麵包大賽', phraseSimplified: '世界面包大赛', pinyin: 'shìjiè miànbāo dàsài', meaningVi: 'Cuộc thi bánh mì thế giới' },
+    { group: 'vocab1', phraseTraditional: '睡不著覺', phraseSimplified: '睡不着觉', pinyin: 'shuì bù zháo jiào', meaningVi: 'không ngủ được' },
+    { group: 'vocab1', phraseTraditional: '趁著', phraseSimplified: '趁着', pinyin: 'chènzhe', meaningVi: 'tranh thủ lúc' },
+    { group: 'vocab1', phraseTraditional: '充實自己', phraseSimplified: '充实自己', pinyin: 'chōngshí zìjǐ', meaningVi: 'trau dồi bản thân' },
+    { group: 'vocab1', phraseTraditional: '算了', phraseSimplified: '算了', pinyin: 'suàn le', meaningVi: 'thôi bỏ đi' }
   ],
 
   vocab: [

@@ -104,15 +104,15 @@ export const lessonB4L1: Lesson = {
   },
 
   phrases: [
-    { phraseTraditional: '建設公司', phraseSimplified: '建设公司', pinyin: 'jiànshè gōngsī', meaningVi: 'công ty xây dựng' },
-    { phraseTraditional: '業務經理', phraseSimplified: '业务经理', pinyin: 'yèwù jīnglǐ', meaningVi: 'giám đốc kinh doanh' },
-    { phraseTraditional: '室內設計', phraseSimplified: '室内设计', pinyin: 'shìnèi shèjì', meaningVi: 'thiết kế nội thất' },
-    { phraseTraditional: '明星高中', phraseSimplified: '明星高中', pinyin: 'míngxīng gāozhōng', meaningVi: 'trường cấp ba danh tiếng' },
-    { phraseTraditional: '早出晚歸', phraseSimplified: '早出晚归', pinyin: 'zǎo chū wǎn guī', meaningVi: 'đi sớm về khuya' },
-    { phraseTraditional: '打開', phraseSimplified: '打开', pinyin: 'dǎkāi', meaningVi: 'bật (máy), mở' },
-    { phraseTraditional: '喘不過氣', phraseSimplified: '喘不过气', pinyin: 'chuǎnbúguò qì', meaningVi: 'không thở nổi (bị áp lực nặng nề)' },
-    { phraseTraditional: '躲進', phraseSimplified: '躲进', pinyin: 'duǒjìn', meaningVi: 'trốn vào' },
-    { phraseTraditional: '掉進', phraseSimplified: '掉进', pinyin: 'diàojìn', meaningVi: 'rơi vào' }
+    { group: 'vocab1', phraseTraditional: '建設公司', phraseSimplified: '建设公司', pinyin: 'jiànshè gōngsī', meaningVi: 'công ty xây dựng' },
+    { group: 'vocab1', phraseTraditional: '業務經理', phraseSimplified: '业务经理', pinyin: 'yèwù jīnglǐ', meaningVi: 'giám đốc kinh doanh' },
+    { group: 'vocab1', phraseTraditional: '室內設計', phraseSimplified: '室内设计', pinyin: 'shìnèi shèjì', meaningVi: 'thiết kế nội thất' },
+    { group: 'vocab2', phraseTraditional: '明星高中', phraseSimplified: '明星高中', pinyin: 'míngxīng gāozhōng', meaningVi: 'trường cấp ba danh tiếng' },
+    { group: 'vocab2', phraseTraditional: '早出晚歸', phraseSimplified: '早出晚归', pinyin: 'zǎo chū wǎn guī', meaningVi: 'đi sớm về khuya' },
+    { group: 'vocab2', phraseTraditional: '打開', phraseSimplified: '打开', pinyin: 'dǎkāi', meaningVi: 'bật (máy), mở' },
+    { group: 'vocab2', phraseTraditional: '喘不過氣', phraseSimplified: '喘不过气', pinyin: 'chuǎnbúguò qì', meaningVi: 'không thở nổi (bị áp lực nặng nề)' },
+    { group: 'vocab2', phraseTraditional: '躲進', phraseSimplified: '躲进', pinyin: 'duǒjìn', meaningVi: 'trốn vào' },
+    { group: 'vocab2', phraseTraditional: '掉進', phraseSimplified: '掉进', pinyin: 'diàojìn', meaningVi: 'rơi vào' }
   ],
 
   vocab: [

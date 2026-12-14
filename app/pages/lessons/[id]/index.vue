@@ -35,6 +35,10 @@ watch(lessonId, () => {
 })
 const drillMode = ref<'quiz' | 'writing'>('quiz')
 
+function scrollToGrammar(id: string) {
+  document.getElementById(`grammar-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 const { getStats } = useSrsStorage()
 const stats = ref<{ learned: number; total: number; dueToday: number } | null>(null)
 
@@ -55,6 +59,7 @@ onMounted(() => {
 })
 watch(lessonId, loadProgress)
 
+const { zoom, zoomIn, zoomOut, zoomReset } = useContentZoom()
 const useSimplifiedChars = useSimplified()
 const showPinyin = usePinyinVisible()
 const showMeaning = useMeaningVisible()
@@ -77,6 +82,17 @@ const siblings = computed(() => {
 
 const vocab1 = computed(() => lesson.value?.vocab.filter((v) => v.group === 'vocab1') ?? [])
 const vocab2 = computed(() => lesson.value?.vocab.filter((v) => v.group === 'vocab2') ?? [])
+
+// Mỗi phần (生詞一 / 生詞二) gồm từ vựng + cụm từ cố định cùng phần.
+// Cụm từ chưa gán phần được gộp vào phần 1 để không bị mất.
+const vocabParts = computed(() => {
+  const phrases = lesson.value?.phrases ?? []
+  const parts = [
+    { key: 'vocab1', title: '生詞一', titleVi: 'Từ vựng phần 1', vocab: vocab1.value, phrases: phrases.filter((p) => p.group !== 'vocab2') },
+    { key: 'vocab2', title: '生詞二', titleVi: 'Từ vựng phần 2', vocab: vocab2.value, phrases: phrases.filter((p) => p.group === 'vocab2') }
+  ]
+  return parts.filter((p) => p.vocab.length || p.phrases.length)
+})
 
 // Kiểm tra / Viết: gộp từ vựng + cụm từ cố định của bài
 const practiceItems = computed(() => [
@@ -158,6 +174,32 @@ const readingParagraphs = computed(() => {
         </button>
       </nav>
 
+      <div class="flex shrink-0 items-center gap-3">
+      <div class="flex items-center gap-1" role="group" aria-label="Phóng to thu nhỏ nội dung">
+        <button
+          type="button"
+          class="grid h-8 w-8 place-items-center rounded-full bg-white text-base font-bold text-ink-700 hover:text-seal-700 disabled:opacity-40"
+          title="Thu nhỏ"
+          aria-label="Thu nhỏ"
+          :disabled="zoom <= ZOOM_MIN"
+          @click="zoomOut"
+        >−</button>
+        <button
+          type="button"
+          class="min-w-[3rem] rounded-full px-1.5 py-1 text-xs tabular-nums text-ink-500 hover:text-seal-700"
+          title="Về 100%"
+          @click="zoomReset"
+        >{{ Math.round(zoom * 100) }}%</button>
+        <button
+          type="button"
+          class="grid h-8 w-8 place-items-center rounded-full bg-white text-base font-bold text-ink-700 hover:text-seal-700 disabled:opacity-40"
+          title="Phóng to"
+          aria-label="Phóng to"
+          :disabled="zoom >= ZOOM_MAX"
+          @click="zoomIn"
+        >+</button>
+      </div>
+
       <div
         v-if="activeTab === 'dialogue' || activeTab === 'vocab' || activeTab === 'reading' || activeTab === 'grammar' || activeTab === 'practice'"
         class="flex shrink-0 items-center gap-2"
@@ -183,8 +225,10 @@ const readingParagraphs = computed(() => {
           <span class="toggle-pill__track" />Pinyin
         </button>
       </div>
+      </div>
     </div>
 
+    <div :style="zoom !== 1 ? { zoom } : undefined">
     <section v-if="activeTab === 'dialogue'" class="space-y-6">
       <div v-for="(scene, sceneIdx) in lesson.dialogues" :key="sceneIdx" class="space-y-3">
         <div
@@ -207,33 +251,27 @@ const readingParagraphs = computed(() => {
     </section>
 
     <section v-else-if="activeTab === 'vocab'" class="space-y-6">
-      <div>
-        <h2 class="mb-3 font-hanzi text-2xl font-bold text-ink-800">生詞一 <span class="font-sans text-base font-normal text-ink-500">Từ vựng phần 1</span></h2>
+      <div v-for="part in vocabParts" :key="part.key" class="space-y-4">
+        <h2 class="font-hanzi text-2xl font-bold text-ink-800">{{ part.title }} <span class="font-sans text-base font-normal text-ink-500">{{ part.titleVi }}</span></h2>
         <div class="grid gap-3 sm:grid-cols-2">
-          <VocabCard v-for="item in vocab1" :key="item.id" :item="item" />
+          <VocabCard v-for="item in part.vocab" :key="item.id" :item="item" />
         </div>
-      </div>
-      <div v-if="vocab2.length">
-        <h2 class="mb-3 font-hanzi text-2xl font-bold text-ink-800">生詞二 <span class="font-sans text-base font-normal text-ink-500">Từ vựng phần 2</span></h2>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <VocabCard v-for="item in vocab2" :key="item.id" :item="item" />
+        <div v-if="part.phrases.length">
+          <h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-400">Cụm từ cố định</h3>
+          <ul class="grid gap-2 sm:grid-cols-2">
+            <li
+              v-for="(p, i) in part.phrases"
+              :key="i"
+              class="rounded-[22px] border border-paper-line bg-white px-4 py-2.5 text-sm"
+            >
+              <span class="font-hanzi text-ink-900">{{ useSimplifiedChars ? p.phraseSimplified : p.phraseTraditional }}</span>
+              <SpeakerButton size="sm" :text="p.phraseTraditional" :simplified-text="p.phraseSimplified" class="ml-1 align-middle" />
+              <span v-if="showPinyin" class="ml-2 font-pinyin text-xs text-seal-700">{{ p.pinyin }}</span>
+              <br>
+              <span class="text-ink-600">{{ p.meaningVi }}</span>
+            </li>
+          </ul>
         </div>
-      </div>
-      <div v-if="lesson.phrases?.length">
-        <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-ink-400">Cụm từ cố định</h2>
-        <ul class="grid gap-2 sm:grid-cols-2">
-          <li
-            v-for="(p, i) in lesson.phrases"
-            :key="i"
-            class="rounded-[22px] border border-paper-line bg-white px-4 py-2.5 text-sm"
-          >
-            <span class="font-hanzi text-ink-900">{{ useSimplifiedChars ? p.phraseSimplified : p.phraseTraditional }}</span>
-            <SpeakerButton size="sm" :text="p.phraseTraditional" :simplified-text="p.phraseSimplified" class="ml-1 align-middle" />
-            <span v-if="showPinyin" class="ml-2 font-pinyin text-xs text-seal-700">{{ p.pinyin }}</span>
-            <br>
-            <span class="text-ink-600">{{ p.meaningVi }}</span>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -242,13 +280,32 @@ const readingParagraphs = computed(() => {
         <button type="button" class="pill-tab" :class="{ 'pill-tab--active': drillMode === 'quiz' }" @click="drillMode = 'quiz'">Kiểm tra</button>
         <button type="button" class="pill-tab" :class="{ 'pill-tab--active': drillMode === 'writing' }" @click="drillMode = 'writing'">Viết</button>
       </nav>
-      <VocabQuizExercise v-if="drillMode === 'quiz'" :key="lesson.id" :vocab="practiceItems" />
-      <VocabWritingExercise v-else :key="lesson.id" :vocab="practiceItems" />
+      <VocabQuizExercise v-if="drillMode === 'quiz'" :key="`quiz-${lesson.id}`" :vocab="practiceItems" />
+      <VocabWritingExercise v-else :key="`writing-${lesson.id}`" :vocab="practiceItems" />
     </section>
 
-    <section v-else-if="activeTab === 'grammar'" class="space-y-4">
+    <section v-else-if="activeTab === 'grammar'">
       <p v-if="!lesson.grammar.length" class="text-ink-400">Bài này chưa có điểm ngữ pháp.</p>
-      <GrammarPointCard v-for="point in lesson.grammar" :key="point.id" :point="point" />
+      <div v-else class="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start lg:gap-6">
+        <aside class="mb-4 lg:sticky lg:top-36 lg:mb-0">
+          <p class="mb-2 text-xs font-medium uppercase tracking-wide text-ink-400">Điểm ngữ pháp</p>
+          <ul class="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
+            <li v-for="point in lesson.grammar" :key="point.id" class="shrink-0">
+              <a
+                :href="`#grammar-${point.id}`"
+                class="flex items-center gap-2 rounded-2xl px-3 py-2 text-sm text-ink-600 hover:bg-seal-100 hover:text-seal-800"
+                @click.prevent="scrollToGrammar(point.id)"
+              >
+                <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-seal-100 text-xs text-seal-800">{{ point.order }}</span>
+                <span class="truncate font-hanzi">{{ point.pattern }}</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+        <div class="space-y-4">
+          <GrammarPointCard v-for="point in lesson.grammar" :key="point.id" :point="point" />
+        </div>
+      </div>
     </section>
 
     <section v-else-if="activeTab === 'reading'">
@@ -277,6 +334,7 @@ const readingParagraphs = computed(() => {
     <section v-else-if="activeTab === 'practice'">
       <LessonPractice :lesson="lesson" />
     </section>
+    </div>
 
     <nav class="mt-6 grid gap-3 border-t border-paper-line pt-6 sm:grid-cols-2" aria-label="Chuyển bài">
       <NuxtLink
