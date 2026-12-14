@@ -25,21 +25,6 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      # TẠM THỜI để chẩn đoán lỗi SSH — xoá sau khi deploy chạy được
-      - name: Diagnose SSH secrets
-        env:
-          VM_HOST: ${{ secrets.VM_HOST }}
-          VM_USER: ${{ secrets.VM_USER }}
-          VM_SSH_KEY: ${{ secrets.VM_SSH_KEY }}
-        run: |
-          echo "user length=${#VM_USER} host length=${#VM_HOST}"
-          printf '%s' "$VM_USER" | od -c | head -2
-          printf '%s\n' "$VM_SSH_KEY" > key && chmod 600 key
-          echo "key lines=$(wc -l < key) CR=$(grep -c $'\r' key || true)"
-          echo "pubkey from secret:"; ssh-keygen -y -f key
-          ssh -i key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 "$VM_USER@$VM_HOST" whoami || true
-          rm -f key
-
       - uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.VM_HOST }}
