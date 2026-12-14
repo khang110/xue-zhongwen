@@ -174,6 +174,20 @@ git push                    # đẩy code mới lên GitHub (làm ở máy local
 
 `deploy/redeploy.ps1` chỉ là wrapper gọi `deploy/update.sh` trên VM qua SSH — có thể chạy tay lệnh `gcloud compute ssh ... --command="bash /opt/hoc-tieng-trung-b3/deploy/update.sh"` nếu không dùng PowerShell.
 
+### 7. Tự động deploy khi push (GitHub Actions)
+
+`.github/workflows/deploy.yml` chạy `npm test`, rồi SSH vào VM chạy `deploy/update.sh` mỗi khi push lên `master`. Thiết lập một lần:
+
+1. Tạo SSH key riêng cho CI (không passphrase): `ssh-keygen -t ed25519 -f gh-deploy -C "github-actions" -N ""`
+2. Nối `gh-deploy.pub` vào `~/.ssh/authorized_keys` của một user trên VM có sudo không cần mật khẩu (cần chạy được `sudo -u nuxtapp` và `sudo systemctl restart`).
+3. Thêm secrets ở GitHub repo (Settings → Secrets and variables → Actions):
+   - `VM_HOST`: IP public của VM
+   - `VM_USER`: user SSH ở bước 2
+   - `VM_SSH_KEY`: nội dung file private key `gh-deploy`
+4. Xoá file `gh-deploy` và `gh-deploy.pub` khỏi máy local sau khi đã dán vào GitHub.
+
+Nếu test fail thì không deploy. Vẫn có thể deploy tay bằng `.\deploy\redeploy.ps1`.
+
 ### Trạng thái triển khai hiện tại
 
 - **URL**: https://zhongwen.duckdns.org/ (subdomain miễn phí của [DuckDNS](https://www.duckdns.org), trỏ A record về IP VM — cập nhật IP tại trang DuckDNS nếu VM đổi IP)

@@ -1,0 +1,38 @@
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+
+# Tránh 2 lần deploy chạy chồng nhau (build trên e2-micro khá chậm)
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          command_timeout: 20m
+          script: |
+            set -e
+            # Pull trước để bản update.sh mới nhất luôn là bản được chạy
+            sudo -u nuxtapp git -C /opt/hoc-tieng-trung-b3 pull --ff-only
+            bash /opt/hoc-tieng-trung-b3/deploy/update.sh
