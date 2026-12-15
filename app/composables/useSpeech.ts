@@ -1,4 +1,13 @@
 let didInit = false
+let queueSession = 0
+let endActiveQueue: (() => void) | null = null
+
+function bumpSession() {
+  queueSession++
+  const end = endActiveQueue
+  endActiveQueue = null
+  end?.()
+}
 
 function pickBestZhVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
   const priority = ['zh-TW', 'zh-HK', 'zh-CN', 'zh']
@@ -38,7 +47,8 @@ export function useSpeech() {
     }
   }
 
-  function speak(text: string, opts?: { rate?: number; simplifiedText?: string }) {
+  function speak(text: string, opts?: { rate?: number; simplifiedText?: string; _inQueue?: boolean }) {
+    if (!opts?._inQueue) bumpSession() // phát lẻ -> huỷ hàng đợi đang chạy
     if (typeof window === 'undefined' || !window.speechSynthesis || !zhVoice.value) return
 
     const voiceLang = zhVoice.value.lang.toLowerCase()
@@ -54,6 +64,52 @@ export function useSpeech() {
     return utterance
   }
 
+  /**
+   * Đọc lần lượt nhiều câu/đoạn. Gọi speak() hoặc speakQueue() lần khác sẽ huỷ phiên cũ.
+   * `onIndex` báo câu đang đọc; `onDone` gọi khi đọc xong hoặc bị dừng.
+   */
+  function speakQueue(
+    items: { text: string; simplifiedText?: string }[],
+    opts?: { rate?: number; startAt?: number; onIndex?: (i: number) => void; onDone?: () => void }
+  ) {
+    bumpSession()
+    const session = queueSession
+    endActiveQueue = opts?.onDone ?? null
+    let i = Math.max(0, opts?.startAt ?? 0)
+    const next = () => {
+      if (session !== queueSession) return
+      if (i >= items.length) {
+        endActiveQueue = null
+        opts?.onDone?.()
+        return
+      }
+      const idx = i++
+      const item = items[idx]!
+      opts?.onIndex?.(idx)
+      const u = speak(item.text, { rate: opts?.rate, simplifiedText: item.simplifiedText, _inQueue: true })
+      if (!u) {
+        endActiveQueue = null
+        opts?.onDone?.()
+        return
+      }
+      // speak() huỷ hàng đợi cũ bằng cancel(); onend của câu bị huỷ sẽ bị bỏ qua nhờ session.
+      u.onend = next
+      u.onerror = (e) => {
+        if (session !== queueSession) return
+        if (e.error === 'canceled' || e.error === 'interrupted') return
+        next()
+      }
+    }
+    next()
+    return () => stop(session)
+  }
+
+  function stop(session?: number) {
+    if (session !== undefined && session !== queueSession) return
+    bumpSession()
+    if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
+  }
+
   function pause() {
     if (typeof window !== 'undefined') window.speechSynthesis?.pause()
   }
@@ -64,5 +120,5 @@ export function useSpeech() {
 
   init()
 
-  return { isSupported, zhVoice, speak, pause, resume }
+  return { isSupported, zhVoice, speak, speakQueue, stop, pause, resume }
 }

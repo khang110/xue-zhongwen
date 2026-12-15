@@ -9,13 +9,41 @@ const useSimplifiedChars = useSimplified()
 const showPinyin = usePinyinVisible()
 
 const displayChar = computed(() => (useSimplifiedChars.value ? props.item.simplified : props.item.traditional))
+
+// Popup thứ tự nét: hiện khi hover (có trễ nhẹ để tránh chớp), bấm để bật/tắt trên màn hình cảm ứng.
+const showWriter = ref(false)
+let hoverTimer: ReturnType<typeof setTimeout> | undefined
+function openWriter() {
+  clearTimeout(hoverTimer)
+  hoverTimer = setTimeout(() => { showWriter.value = true }, 150)
+}
+function closeWriter() {
+  clearTimeout(hoverTimer)
+  hoverTimer = setTimeout(() => { showWriter.value = false }, 100)
+}
+onBeforeUnmount(() => clearTimeout(hoverTimer))
 </script>
 
 <template>
   <article :id="`vocab-${item.id}`" class="scroll-mt-36 rounded-[32px] border border-paper-line bg-white p-[22px]">
     <div class="flex gap-5">
-      <div class="tianzige w-20 shrink-0 self-start sm:w-[104px]">
-        <span class="font-hanzi text-3xl text-ink-900 sm:text-4xl">{{ displayChar }}</span>
+      <div
+        class="relative w-20 shrink-0 self-start sm:w-[104px]"
+        @mouseenter="openWriter"
+        @mouseleave="closeWriter"
+      >
+        <div
+          class="tianzige w-full cursor-pointer"
+          title="Rê chuột để xem cách viết"
+          @click="showWriter = !showWriter"
+        >
+          <span class="font-hanzi text-3xl text-ink-900 sm:text-4xl">{{ displayChar }}</span>
+        </div>
+        <ClientOnly>
+          <div v-if="showWriter" class="absolute left-0 top-full z-30 pt-2">
+            <HanziWordPopup :word="displayChar" />
+          </div>
+        </ClientOnly>
       </div>
 
       <div class="min-w-0 flex-1">

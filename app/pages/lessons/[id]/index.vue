@@ -100,6 +100,24 @@ const practiceItems = computed(() => [
   ...phrasesToVocabItems(lesson.value?.id ?? '', lesson.value?.phrases)
 ])
 
+const dialogueSpoken = computed(() => {
+  const out: { text: string; simplifiedText: string; key: string }[] = []
+  ;(lesson.value?.dialogues ?? []).forEach((scene, si) =>
+    scene.forEach((line, li) => {
+      if (line.speaker) out.push({ text: line.traditional, simplifiedText: line.simplified, key: `${si}-${li}` })
+    })
+  )
+  return out
+})
+const playingDialogueKey = ref<string | null>(null)
+function onDialogueIndex(i: number) {
+  playingDialogueKey.value = dialogueSpoken.value[i]?.key ?? null
+}
+
+const readingSpoken = computed(() =>
+  readingParagraphs.value.map((p) => ({ text: p.traditional, simplifiedText: p.simplified }))
+)
+
 const readingParagraphs = computed(() => {
   const reading = lesson.value?.shortReading
   if (!reading) return []
@@ -230,12 +248,16 @@ const readingParagraphs = computed(() => {
 
     <div :style="zoom !== 1 ? { zoom } : undefined">
     <section v-if="activeTab === 'dialogue'" class="space-y-6">
+      <PlayAllButton :items="dialogueSpoken" label="Đọc toàn bộ hội thoại" @index="onDialogueIndex" />
       <div v-for="(scene, sceneIdx) in lesson.dialogues" :key="sceneIdx" class="space-y-3">
         <div
           v-for="(line, lineIdx) in scene"
           :key="lineIdx"
           class="max-w-[820px]"
-          :class="line.speaker ? 'rounded-[26px] bg-white px-5 py-3.5' : 'bg-transparent text-center italic text-ink-400'"
+          :class="[
+            line.speaker ? 'rounded-[26px] bg-white px-5 py-3.5' : 'bg-transparent text-center italic text-ink-400',
+            playingDialogueKey === `${sceneIdx}-${lineIdx}` ? 'ring-2 ring-seal-300' : ''
+          ]"
         >
           <p v-if="line.speaker" class="mb-1 text-xs font-semibold text-seal-600">{{ line.speaker }}</p>
           <div class="flex flex-wrap items-baseline gap-2">
@@ -310,6 +332,7 @@ const readingParagraphs = computed(() => {
 
     <section v-else-if="activeTab === 'reading'">
       <div v-if="lesson.shortReading" class="rounded-[32px] border border-paper-line bg-white p-7">
+        <PlayAllButton :items="readingSpoken" label="Đọc toàn bộ đoạn văn" class="mb-4" />
         <div class="space-y-3">
           <div v-for="(para, i) in readingParagraphs" :key="i">
             <div class="flex items-start gap-2">
