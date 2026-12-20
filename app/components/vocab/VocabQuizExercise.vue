@@ -21,7 +21,7 @@ const correctCount = ref(0)
 const wrongAnswers = ref<VocabItem[]>([])
 const selectedId = ref<string | null>(null)
 const checked = ref(false)
-const options = ref<{ id: string, text: string }[]>([])
+const options = ref<{ id: string, text: string, traditional: string, simplified: string }[]>([])
 
 let autoNextTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -45,7 +45,12 @@ function clearAutoNext() {
 function buildOptions(item: VocabItem) {
   const pool = props.vocab.filter((v) => v.id !== item.id)
   const distractors = shuffled(pool).slice(0, 3)
-  options.value = shuffled([item, ...distractors]).map((v) => ({ id: v.id, text: displayText(v) }))
+  options.value = shuffled([item, ...distractors]).map((v) => ({
+    id: v.id,
+    text: displayText(v),
+    traditional: v.traditional,
+    simplified: v.simplified
+  }))
 }
 
 function loadQuestion() {
@@ -80,8 +85,18 @@ function goNext() {
   loadQuestion()
 }
 
+/** Sau khi đã chọn đáp án, bấm vào từng lựa chọn để nghe đọc lựa chọn đó. */
+function speakOption(optionId: string) {
+  const opt = options.value.find((o) => o.id === optionId)
+  if (opt) speak(opt.traditional, { simplifiedText: opt.simplified })
+}
+
 function selectOption(optionId: string) {
-  if (checked.value || !current.value) return
+  if (!current.value) return
+  if (checked.value) {
+    speakOption(optionId)
+    return
+  }
   selectedId.value = optionId
   checked.value = true
   if (optionId === current.value.id) {
@@ -123,6 +138,10 @@ useEventListener(window, 'keydown', (e: KeyboardEvent) => {
   } else if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault()
     goNext()
+  } else {
+    const n = Number(e.key)
+    const picked = Number.isInteger(n) && n >= 1 ? options.value[n - 1] : undefined
+    if (picked) speakOption(picked.id)
   }
 })
 </script>
@@ -209,8 +228,8 @@ useEventListener(window, 'keydown', (e: KeyboardEvent) => {
           v-for="(option, i) in options"
           :key="option.id"
           type="button"
-          :disabled="checked"
-          class="flex items-center justify-center gap-2 rounded-2xl border-[1.5px] px-4 py-3 text-center font-hanzi text-2xl transition disabled:cursor-not-allowed"
+          :title="checked ? 'Bấm để nghe đọc' : undefined"
+          class="flex items-center justify-center gap-2 rounded-2xl border-[1.5px] px-4 py-3 text-center font-hanzi text-2xl transition"
           :class="{
             'border-ink-200 hover:border-seal-300': optionState(option.id) === 'idle',
             'border-jade-400 bg-jade-50 text-jade-800': optionState(option.id) === 'correct',
@@ -225,7 +244,7 @@ useEventListener(window, 'keydown', (e: KeyboardEvent) => {
         </button>
       </div>
 
-      <p class="mt-1.5 text-center text-xs text-ink-400">Phím 1–{{ options.length }}: chọn đáp án · Enter: câu tiếp theo</p>
+      <p class="mt-1.5 text-center text-xs text-ink-400">Phím 1–{{ options.length }}: chọn đáp án · Enter: câu tiếp theo<template v-if="checked"> · Bấm vào từng đáp án để nghe đọc</template></p>
 
       <div v-if="checked" class="mt-4 text-center">
         <p :class="isCorrect ? 'text-jade-700' : 'text-seal-600'" class="text-sm font-medium">
