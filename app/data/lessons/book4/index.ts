@@ -1,5 +1,6 @@
 import type { Lesson } from '../../../../types/lesson'
 import { lessonB4L1 } from './lesson-01'
+import { lessonB4L2 } from './lesson-02'
 
 function stubLesson(
   number: number,
@@ -27,7 +28,7 @@ function stubLesson(
 /** 當代中文課程 4 — bài chưa viết là stub 'coming-soon'; thay stub bằng file lesson-NN.ts khi làm xong. */
 export const book4Lessons: Lesson[] = [
   lessonB4L1,
-  stubLesson(2, '眼睛、耳朵的饗宴', '眼睛、耳朵的飨宴', 'Yǎnjīng, ěrduǒ de xiǎngyàn', 'Bữa tiệc cho mắt và tai'),
+  lessonB4L2,
   stubLesson(3, '雲端科技', '云端科技', 'Yúnduān kējì', 'Công nghệ đám mây'),
   stubLesson(4, '床該擺哪裡？', '床该摆哪里？', 'Chuáng gāi bǎi nǎlǐ?', 'Giường nên đặt ở đâu?'),
   stubLesson(5, '有夢最美', '有梦最美', 'Yǒu mèng zuì měi', 'Có ước mơ là đẹp nhất'),
