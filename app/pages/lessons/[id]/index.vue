@@ -253,7 +253,7 @@ const readingParagraphs = computed(() => {
         <div
           v-for="(line, lineIdx) in scene"
           :key="lineIdx"
-          class="max-w-[820px]"
+          class="max-w-[1100px]"
           :class="[
             line.speaker ? 'rounded-[26px] bg-white px-5 py-3.5' : 'bg-transparent text-center italic text-ink-400',
             playingDialogueKey === `${sceneIdx}-${lineIdx}` ? 'ring-2 ring-seal-300' : ''

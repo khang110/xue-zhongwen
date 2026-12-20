@@ -22,7 +22,7 @@ const initial = computed(() => (user.value?.name ?? user.value?.email ?? '?').tr
 <template>
   <div class="min-h-screen bg-paper pb-[72px] sm:pb-0">
     <header class="sticky top-0 z-10 border-b border-paper-line/70 bg-paper/90 backdrop-blur">
-      <div class="mx-auto flex max-w-[1160px] items-center gap-4 px-4 py-3 sm:px-6">
+      <div class="flex w-full items-center gap-4 px-4 py-3 sm:px-6 lg:px-10">
         <NuxtLink to="/" class="flex items-center gap-2.5" aria-label="Về trang chủ">
           <span class="seal-mark h-9 w-9 shrink-0 border-2 border-seal-600 font-hanzi text-xl font-semibold text-seal-600">學</span>
           <span class="font-heading text-[19px] font-bold leading-none text-ink-800">Học tiếng Trung</span>
@@ -75,7 +75,7 @@ const initial = computed(() => (user.value?.name ?? user.value?.email ?? '?').tr
       </div>
     </header>
 
-    <main class="mx-auto max-w-[1160px] px-4 pb-20 pt-2 sm:px-6">
+    <main class="w-full px-4 pb-20 pt-2 sm:px-6 lg:px-10">
       <slot />
     </main>
 

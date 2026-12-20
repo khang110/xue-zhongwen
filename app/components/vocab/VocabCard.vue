@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { VocabItem } from '../../../types/vocab'
+import { breakdownWord } from '../../utils/charBreakdown'
 
 const props = defineProps<{
   item: VocabItem
@@ -7,6 +8,9 @@ const props = defineProps<{
 
 const useSimplifiedChars = useSimplified()
 const showPinyin = usePinyinVisible()
+
+// Cấu tạo từ: nghĩa gốc từng chữ (chỉ với từ từ 2 chữ Hán trở lên)
+const parts = computed(() => breakdownWord(props.item))
 
 const displayChar = computed(() => (useSimplifiedChars.value ? props.item.simplified : props.item.traditional))
 
@@ -59,6 +63,14 @@ onBeforeUnmount(() => clearTimeout(hoverTimer))
 
         <p class="mt-2 text-[17px] font-bold text-ink-800">{{ item.meaningVi }}</p>
         <p class="text-[13px] text-ink-500">{{ item.meaningEn }}</p>
+
+        <ul v-if="parts" class="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-ink-500" aria-label="Cấu tạo từ">
+          <li v-for="(part, i) in parts" :key="i">
+            <span class="font-hanzi text-sm text-ink-800">{{ useSimplifiedChars ? part.simplified : part.traditional }}</span>
+            <span v-if="showPinyin && part.pinyin" class="ml-0.5 font-pinyin text-seal-700">{{ part.pinyin }}</span>
+            <span class="ml-1">{{ part.gloss }}</span>
+          </li>
+        </ul>
 
         <p v-if="item.notes" class="mt-2 rounded-2xl bg-paper px-3.5 py-2.5 text-xs leading-relaxed text-ink-600">
           {{ item.notes }}
