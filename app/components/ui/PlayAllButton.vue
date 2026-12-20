@@ -96,7 +96,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     v-if="isSupported && items.length"
-    class="flex max-w-[1100px] flex-wrap items-center gap-3 rounded-full border border-paper-line bg-white px-4 py-2 text-sm text-ink-700"
+    class="mx-auto flex w-full max-w-[1100px] flex-wrap items-center gap-3 rounded-full border border-paper-line bg-white px-4 py-2 text-sm text-ink-700"
   >
     <button
       type="button"

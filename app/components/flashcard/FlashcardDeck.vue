@@ -49,18 +49,18 @@ useEventListener(window, 'keydown', (e: KeyboardEvent) => {
       {{ error }}
     </div>
 
-    <div v-else-if="total === 0" class="max-w-[560px] rounded-[32px] border border-paper-line bg-white p-10">
+    <div v-else-if="total === 0" class="mx-auto max-w-[560px] rounded-[32px] border border-paper-line bg-white p-10">
       <p class="font-hanzi text-[40px] font-bold text-ink-800">太好了！</p>
       <p class="mt-1 text-ink-500">Hiện không có thẻ nào đến hạn ôn tập.</p>
     </div>
 
-    <div v-else-if="isDone" class="flex max-w-[560px] flex-col items-start gap-3 rounded-[32px] border border-paper-line bg-jade-100 p-10">
+    <div v-else-if="isDone" class="mx-auto flex max-w-[560px] flex-col items-start gap-3 rounded-[32px] border border-paper-line bg-jade-100 p-10">
       <p class="font-hanzi text-[56px] font-bold text-jade-900">做完了！</p>
       <p class="text-[17px] text-jade-900">Bạn đã ôn xong {{ total }} thẻ hôm nay.</p>
       <NuxtLink to="/" class="rounded-full bg-seal-600 px-5 py-2.5 font-semibold text-paper transition hover:bg-seal-700">Về trang chủ</NuxtLink>
     </div>
 
-    <div v-else-if="current" class="grid items-start gap-10 md:grid-cols-[minmax(0,380px)_minmax(0,560px)]">
+    <div v-else-if="current" class="grid items-start gap-10 md:grid-cols-[minmax(0,380px)_minmax(0,560px)] md:justify-center">
       <div class="flex flex-col gap-4">
         <span class="kicker">{{ tag ? 'Ôn theo chủ đề' : 'Ôn tập hôm nay' }}</span>
         <h1 class="font-heading text-5xl font-bold leading-[1.05] text-ink-800">Còn {{ remaining }} thẻ</h1>
