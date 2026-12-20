@@ -10,6 +10,15 @@ const props = withDefaults(
   { size: 'md', rate: 0.85, simplifiedText: undefined, pausable: false }
 )
 
+const emit = defineEmits<{
+  /** bắt đầu đọc */
+  play: []
+  /** vị trí [start, end) của chữ/từ đang đọc (nếu giọng đọc hỗ trợ) */
+  boundary: [start: number, end: number]
+  /** đọc xong, bị dừng hoặc bị thay bằng lần đọc khác */
+  done: []
+}>()
+
 const { isSupported, speak, pause, resume } = useSpeech()
 
 const state = ref<'idle' | 'playing' | 'paused'>('idle')
@@ -25,10 +34,18 @@ function handleClick() {
     state.value = 'playing'
     return
   }
-  const utterance = speak(props.text, { rate: props.rate, simplifiedText: props.simplifiedText })
-  if (!utterance || !props.pausable) return
-  state.value = 'playing'
-  const reset = () => { state.value = 'idle' }
+  const utterance = speak(props.text, {
+    rate: props.rate,
+    simplifiedText: props.simplifiedText,
+    onBoundary: (start, end) => emit('boundary', start, end)
+  })
+  if (!utterance) return
+  emit('play')
+  if (props.pausable) state.value = 'playing'
+  const reset = () => {
+    state.value = 'idle'
+    emit('done')
+  }
   utterance.onend = reset
   utterance.onerror = reset
 }

@@ -1,4 +1,15 @@
 let didInit = false
+let segmenter: Intl.Segmenter | null = null
+
+/** Độ dài "từ" bắt đầu tại vị trí index (dùng khi trình duyệt không báo charLength). */
+function wordLengthAt(text: string, index: number): number {
+  if (typeof Intl === 'undefined' || !('Segmenter' in Intl)) return 1
+  segmenter ??= new Intl.Segmenter('zh', { granularity: 'word' })
+  for (const seg of segmenter.segment(text)) {
+    if (index >= seg.index && index < seg.index + seg.segment.length) return seg.index + seg.segment.length - index
+  }
+  return 1
+}
 let queueSession = 0
 let endActiveQueue: (() => void) | null = null
 
@@ -47,7 +58,16 @@ export function useSpeech() {
     }
   }
 
-  function speak(text: string, opts?: { rate?: number; simplifiedText?: string; _inQueue?: boolean }) {
+  function speak(
+    text: string,
+    opts?: {
+      rate?: number
+      simplifiedText?: string
+      /** báo vị trí [start, end) đang đọc trong chuỗi được đọc (trình duyệt hỗ trợ mới có) */
+      onBoundary?: (start: number, end: number) => void
+      _inQueue?: boolean
+    }
+  ) {
     if (!opts?._inQueue) bumpSession() // phát lẻ -> huỷ hàng đợi đang chạy
     if (typeof window === 'undefined' || !window.speechSynthesis || !zhVoice.value) return
 
@@ -60,6 +80,14 @@ export function useSpeech() {
     utterance.voice = zhVoice.value
     utterance.lang = zhVoice.value.lang
     utterance.rate = opts?.rate ?? 0.85
+    if (opts?.onBoundary) {
+      const cb = opts.onBoundary
+      utterance.onboundary = (e) => {
+        if (e.name && e.name !== 'word') return
+        const len = e.charLength || wordLengthAt(content, e.charIndex)
+        cb(e.charIndex, e.charIndex + len)
+      }
+    }
     window.speechSynthesis.speak(utterance)
     return utterance
   }
@@ -70,7 +98,13 @@ export function useSpeech() {
    */
   function speakQueue(
     items: { text: string; simplifiedText?: string }[],
-    opts?: { rate?: number; startAt?: number; onIndex?: (i: number) => void; onDone?: () => void }
+    opts?: {
+      rate?: number
+      startAt?: number
+      onIndex?: (i: number) => void
+      onBoundary?: (i: number, start: number, end: number) => void
+      onDone?: () => void
+    }
   ) {
     bumpSession()
     const session = queueSession
@@ -86,7 +120,12 @@ export function useSpeech() {
       const idx = i++
       const item = items[idx]!
       opts?.onIndex?.(idx)
-      const u = speak(item.text, { rate: opts?.rate, simplifiedText: item.simplifiedText, _inQueue: true })
+      const u = speak(item.text, {
+        rate: opts?.rate,
+        simplifiedText: item.simplifiedText,
+        onBoundary: opts?.onBoundary ? (start, end) => opts.onBoundary!(idx, start, end) : undefined,
+        _inQueue: true
+      })
       if (!u) {
         endActiveQueue = null
         opts?.onDone?.()

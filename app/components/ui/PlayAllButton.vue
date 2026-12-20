@@ -7,7 +7,11 @@ const props = withDefaults(
   { label: 'Đọc toàn bộ' }
 )
 
-const emit = defineEmits<{ (e: 'index', i: number): void }>()
+const emit = defineEmits<{
+  (e: 'index', i: number): void
+  /** vị trí [start, end) của chữ/từ đang được đọc trong câu thứ i */
+  (e: 'boundary', i: number, start: number, end: number): void
+}>()
 
 const { isSupported, speakQueue, stop, pause, resume } = useSpeech()
 
@@ -25,6 +29,9 @@ function start(at: number) {
   speakQueue(props.items, {
     rate: rate.value,
     startAt: at,
+    onBoundary: (i, start, end) => {
+      if (my === token) emit('boundary', i, start, end)
+    },
     onIndex: (i) => {
       if (my !== token) return
       current.value = i

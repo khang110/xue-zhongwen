@@ -110,8 +110,42 @@ const dialogueSpoken = computed(() => {
   return out
 })
 const playingDialogueKey = ref<string | null>(null)
+// Chữ/từ đang được đọc (nếu trình duyệt báo boundary), tính theo vị trí ký tự trong câu
+const spokenRange = ref<[number, number] | null>(null)
 function onDialogueIndex(i: number) {
   playingDialogueKey.value = dialogueSpoken.value[i]?.key ?? null
+  spokenRange.value = null
+}
+// Nút loa của từng câu/đoạn: chỉ xoá highlight nếu chính câu/đoạn đó vẫn đang là câu được tô
+function onLinePlay(key: string) {
+  playingDialogueKey.value = key
+  spokenRange.value = null
+}
+function onLineDone(key: string) {
+  if (playingDialogueKey.value !== key) return
+  playingDialogueKey.value = null
+  spokenRange.value = null
+}
+function onParaPlay(i: number) {
+  playingParaIndex.value = i
+  spokenRange.value = null
+}
+function onParaDone(i: number) {
+  if (playingParaIndex.value !== i) return
+  playingParaIndex.value = -1
+  spokenRange.value = null
+}
+function onSingleBoundary(start: number, end: number) {
+  spokenRange.value = [start, end]
+}
+function onSpokenBoundary(_i: number, start: number, end: number) {
+  spokenRange.value = [start, end]
+}
+
+const playingParaIndex = ref(-1)
+function onReadingIndex(i: number) {
+  playingParaIndex.value = i
+  spokenRange.value = null
 }
 
 const readingSpoken = computed(() =>
@@ -248,7 +282,12 @@ const readingParagraphs = computed(() => {
 
     <div :style="zoom !== 1 ? { zoom } : undefined">
     <section v-if="activeTab === 'dialogue'" class="space-y-6">
-      <PlayAllButton :items="dialogueSpoken" label="Đọc toàn bộ hội thoại" @index="onDialogueIndex" />
+      <PlayAllButton
+        :items="dialogueSpoken"
+        label="Đọc toàn bộ hội thoại"
+        @index="onDialogueIndex"
+        @boundary="onSpokenBoundary"
+      />
       <div v-for="(scene, sceneIdx) in lesson.dialogues" :key="sceneIdx" class="space-y-3">
         <div
           v-for="(line, lineIdx) in scene"
@@ -262,9 +301,20 @@ const readingParagraphs = computed(() => {
           <p v-if="line.speaker" class="mb-1 text-xs font-semibold text-seal-600">{{ line.speaker }}</p>
           <div class="flex flex-wrap items-baseline gap-2">
             <span class="font-hanzi leading-relaxed text-ink-900" :class="line.speaker ? 'text-base' : 'text-sm'">
-              {{ useSimplifiedChars ? line.simplified : line.traditional }}
+              <HighlightText
+                :text="useSimplifiedChars ? line.simplified : line.traditional"
+                :range="playingDialogueKey === `${sceneIdx}-${lineIdx}` ? spokenRange : null"
+              />
             </span>
-            <SpeakerButton v-if="line.speaker" size="sm" :text="line.traditional" :simplified-text="line.simplified" />
+            <SpeakerButton
+              v-if="line.speaker"
+              size="sm"
+              :text="line.traditional"
+              :simplified-text="line.simplified"
+              @play="onLinePlay(`${sceneIdx}-${lineIdx}`)"
+              @boundary="onSingleBoundary"
+              @done="onLineDone(`${sceneIdx}-${lineIdx}`)"
+            />
           </div>
           <p v-if="line.speaker && showPinyin" class="mt-1 font-pinyin text-xs text-seal-700">{{ line.pinyin }}</p>
           <p v-if="line.speaker && showMeaning" class="mt-1 text-sm text-ink-600">{{ line.vietnamese }}</p>
@@ -332,15 +382,35 @@ const readingParagraphs = computed(() => {
 
     <section v-else-if="activeTab === 'reading'">
       <div v-if="lesson.shortReading" class="rounded-[32px] border border-paper-line bg-white p-7">
-        <PlayAllButton :items="readingSpoken" label="Đọc toàn bộ đoạn văn" class="mb-4" />
+        <PlayAllButton
+          :items="readingSpoken"
+          label="Đọc toàn bộ đoạn văn"
+          class="mb-4"
+          @index="onReadingIndex"
+          @boundary="onSpokenBoundary"
+        />
         <div class="space-y-3">
-          <div v-for="(para, i) in readingParagraphs" :key="i">
+          <div
+            v-for="(para, i) in readingParagraphs"
+            :key="i"
+            class="rounded-2xl transition-colors"
+            :class="playingParaIndex === i ? 'bg-seal-50 ring-2 ring-seal-100' : ''"
+          >
             <div class="flex items-start gap-2">
               <p
                 class="whitespace-pre-line font-hanzi text-ink-900"
                 :class="para.isTitle ? 'text-xl font-bold' : 'text-base leading-loose'"
-              >{{ para.text }}</p>
-              <SpeakerButton size="sm" pausable :text="para.traditional" :simplified-text="para.simplified" class="mt-2 shrink-0" />
+              ><HighlightText :text="para.text" :range="playingParaIndex === i ? spokenRange : null" /></p>
+              <SpeakerButton
+                size="sm"
+                pausable
+                :text="para.traditional"
+                :simplified-text="para.simplified"
+                class="mt-2 shrink-0"
+                @play="onParaPlay(i)"
+                @boundary="onSingleBoundary"
+                @done="onParaDone(i)"
+              />
             </div>
             <p v-if="showPinyin" class="mt-1 whitespace-pre-line font-mono-pinyin text-xs leading-relaxed text-ink-400">{{ para.pinyin }}</p>
           </div>
