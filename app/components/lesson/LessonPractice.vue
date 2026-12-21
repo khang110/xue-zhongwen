@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Lesson } from '../../../types/lesson'
-import { WORKBOOK_SECTION_ORDER, sectionHeading } from '../../utils/exerciseSections'
+import { lessonSections } from '../../utils/exerciseSections'
 
 const props = defineProps<{
   lesson: Lesson
@@ -10,12 +10,11 @@ const exerciseIds = computed(() => props.lesson.workbookExercises.map((ex) => ex
 const progress = provideWorkbookProgress(exerciseIds)
 
 const groups = computed(() =>
-  WORKBOOK_SECTION_ORDER
-    .map((section) => ({
-      section,
-      items: props.lesson.workbookExercises.filter((ex) => ex.section === section)
-    }))
-    .filter((g) => g.items.length > 0)
+  lessonSections(props.lesson).map(({ section, heading }) => ({
+    section,
+    heading,
+    items: props.lesson.workbookExercises.filter((ex) => ex.section === section)
+  }))
 )
 </script>
 
@@ -31,7 +30,7 @@ const groups = computed(() =>
         class="flex items-center gap-3 rounded-full px-3.5 py-2.5 transition hover:bg-white"
       >
         <span class="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-seal-100 font-heading text-[13px] text-seal-800">{{ gi + 1 }}</span>
-        <span class="text-sm font-semibold text-ink-800">{{ sectionHeading(group.section) }}</span>
+        <span class="text-sm font-semibold text-ink-800">{{ group.heading }}</span>
       </a>
 
       <div class="mt-2.5 flex flex-col gap-2 rounded-3xl bg-jade-100 p-4">
@@ -53,11 +52,11 @@ const groups = computed(() =>
     <div class="min-w-0 space-y-8">
       <div v-for="group in groups" :id="`practice-${group.section}`" :key="group.section" class="scroll-mt-36">
         <h2 class="kicker mb-3">
-          {{ sectionHeading(group.section) }}
+          {{ group.heading }}
         </h2>
         <div class="space-y-3">
           <div v-for="(ex, i) in group.items" :key="ex.id" class="flex items-start gap-3">
-            <ExerciseNumberBadge :number="i + 1" />
+            <ExerciseNumberBadge :number="i + 1" :label="ex.numberLabel" />
             <ExerciseWrapper :exercise="ex" class="min-w-0 flex-1" />
           </div>
         </div>

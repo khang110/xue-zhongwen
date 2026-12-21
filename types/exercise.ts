@@ -13,6 +13,8 @@ export interface BaseExercise {
   lessonId: string
   section: ExerciseSection
   prompt?: string
+  /** nhãn số thứ tự đúng như sách (vd "A1", "B3"); không có thì dùng số thứ tự trong mục */
+  numberLabel?: string
 }
 
 export interface MultipleChoiceExercise extends BaseExercise {
@@ -52,6 +54,8 @@ export interface DialogueCompletionExercise extends BaseExercise {
 export interface CompositionExercise extends BaseExercise {
   type: 'composition'
   topicVi: string
+  /** hình tài liệu đi kèm đề (vd áp phích), đường dẫn tĩnh dưới /public */
+  imageSrc?: string
   /** id của các VocabItem gợi ý dùng trong bài viết */
   requiredWords: string[]
   /** id của các GrammarPoint gợi ý dùng trong bài viết */

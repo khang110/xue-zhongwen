@@ -428,37 +428,37 @@ export const lessonB4L2: Lesson = {
     },
     // 作業本 IV 閱讀理解
     {
-      id: 'B4-L2-WB-read-1', lessonId: L, section: 'reading', type: 'composition',
+      id: 'B4-L2-WB-read-1', lessonId: L, section: 'reading', type: 'composition', numberLabel: 'A1', imageSrc: '/images/book4/lesson-02-poster.png',
       prompt: '閱讀理解 A. 材料閱讀理解 · 問題 1',
-      topicVi: 'Câu 1: 這是一張什麼海報？什麼人會對這張海報有興趣？ (Đây là áp phích gì? Những ai sẽ quan tâm đến áp phích này?) Xem áp phích "街頭藝文表演活動" ở 作業本 trang 12.',
+      topicVi: 'Câu 1: 這是一張什麼海報？什麼人會對這張海報有興趣？ (Đây là áp phích gì? Những ai sẽ quan tâm đến áp phích này?) Xem áp phích bên trên.',
       requiredWords: [],
       requiredPatterns: [],
       minLength: 5,
       maxLength: 80
     },
     {
-      id: 'B4-L2-WB-read-2', lessonId: L, section: 'reading', type: 'composition',
+      id: 'B4-L2-WB-read-2', lessonId: L, section: 'reading', type: 'composition', numberLabel: 'A2', imageSrc: '/images/book4/lesson-02-poster.png',
       prompt: '閱讀理解 A. 材料閱讀理解 · 問題 2',
-      topicVi: 'Câu 2: 這個表演活動一共有幾場？每場各是什麼時候？每場的活動地點在哪裡？ (Hoạt động biểu diễn có tất cả mấy buổi? Mỗi buổi diễn ra khi nào, ở đâu?) Xem áp phích ở 作業本 trang 12.',
+      topicVi: 'Câu 2: 這個表演活動一共有幾場？每場各是什麼時候？每場的活動地點在哪裡？ (Hoạt động biểu diễn có tất cả mấy buổi? Mỗi buổi diễn ra khi nào, ở đâu?) Xem áp phích bên trên.',
       requiredWords: [],
       requiredPatterns: [],
       minLength: 5,
       maxLength: 80
     },
     {
-      id: 'B4-L2-WB-read-3', lessonId: L, section: 'reading', type: 'composition',
+      id: 'B4-L2-WB-read-3', lessonId: L, section: 'reading', type: 'composition', numberLabel: 'A3', imageSrc: '/images/book4/lesson-02-poster.png',
       prompt: '閱讀理解 A. 材料閱讀理解 · 問題 3',
-      topicVi: 'Câu 3: 這個表演活動每一場的活動名字是什麼？是誰舉辦的？ (Tên từng buổi biểu diễn là gì? Ai tổ chức?) Xem áp phích ở 作業本 trang 12.',
+      topicVi: 'Câu 3: 這個表演活動每一場的活動名字是什麼？是誰舉辦的？ (Tên từng buổi biểu diễn là gì? Ai tổ chức?) Xem áp phích bên trên.',
       requiredWords: [],
       requiredPatterns: [],
       minLength: 5,
       maxLength: 80
     },
-    { id: 'B4-L2-WB-tf-1', lessonId: L, section: 'reading', type: 'multiple-choice', prompt: '閱讀理解 B. 篇章閱讀理解：根據這篇文章，下面的句子對的選「○」，不對的選「×」。\n\n「雲門2」是「雲門舞集」創辦人林懷民在1999年成立的，當時忙著在世界各地表演的林懷民想到「雲門舞集」留在台灣表演的時間越來越少，所以成立了「雲門2」。同樣是雲門，但雲門2卻更有創意、更年輕、更有活力。\n\n已過世的知名舞蹈家羅曼菲曾經擔任「雲門2」首位藝術總監（Artist Director）。羅曼菲在台灣是無人不知，無人不曉的舞者，就讀台大外文系時跟劉鳳學學習舞蹈，畢業以後去紐約，跟著瑪莎葛蘭姆、艾文艾利、荷西李蒙等有名的舞團學習。回國後加入雲門，曾經和舞團到歐美各國表演過。在台北藝術大學教舞教了20年，羅曼菲也培育出許多台灣年輕表演者和創作人才。\n\n2012年2月，林懷民第一次帶「雲門2」和新生代編舞家（choreographer）的作品到美國表演。從2月8日到2月12日在喬伊斯劇院（The Joyce Theater）演出，一共有四位編舞家，四個作品：布拉瑞揚的〈出遊〉、黃翊的〈Ta-Ta for Now〉、鄭宗龍的〈牆〉和伍國柱的〈Tantalus〉。那時「雲門2」的表演讓紐約的觀眾看到了台灣年輕編舞家的活力和實力。', question: '1. 「雲門2」沒有「雲門舞集」年輕、有活力。', options: [{ id: 'a', text: '○ 對' }, { id: 'b', text: '× 不對' }], correctOptionId: 'b', explanationVi: 'Sai (×): đoạn văn nói 雲門2 "更有創意、更年輕、更有活力" hơn 雲門舞集.' },
-    { id: 'B4-L2-WB-tf-2', lessonId: L, section: 'reading', type: 'multiple-choice', prompt: '閱讀理解 B. 篇章閱讀理解（同上一篇文章）：對的選「○」，不對的選「×」。', question: '2. 林懷民成立了「雲門2」是因為「雲門舞集」忙著去世界各國表演。', options: [{ id: 'a', text: '○ 對' }, { id: 'b', text: '× 不對' }], correctOptionId: 'a', explanationVi: 'Đúng (○): 雲門舞集 bận biểu diễn khắp thế giới, ở lại Đài Loan biểu diễn ngày càng ít nên ông lập 雲門2.' },
-    { id: 'B4-L2-WB-tf-3', lessonId: L, section: 'reading', type: 'multiple-choice', prompt: '閱讀理解 B. 篇章閱讀理解（同上一篇文章）：對的選「○」，不對的選「×」。', question: '3. 羅曼菲過世以前，在台灣知道她的人很少。', options: [{ id: 'a', text: '○ 對' }, { id: 'b', text: '× 不對' }], correctOptionId: 'b', explanationVi: 'Sai (×): bà là "無人不知，無人不曉" ở Đài Loan.' },
-    { id: 'B4-L2-WB-tf-4', lessonId: L, section: 'reading', type: 'multiple-choice', prompt: '閱讀理解 B. 篇章閱讀理解（同上一篇文章）：對的選「○」，不對的選「×」。', question: '4. 羅曼菲回國後就加入了「雲門2」。', options: [{ id: 'a', text: '○ 對' }, { id: 'b', text: '× 不對' }], correctOptionId: 'b', explanationVi: 'Sai (×): bà về nước rồi gia nhập 雲門 (雲門舞集), sau đó mới giữ chức giám đốc nghệ thuật đầu tiên của 雲門2.' },
-    { id: 'B4-L2-WB-tf-5', lessonId: L, section: 'reading', type: 'multiple-choice', prompt: '閱讀理解 B. 篇章閱讀理解（同上一篇文章）：對的選「○」，不對的選「×」。', question: '5. 2012年2月是「雲門2」第一次去美國表演。', options: [{ id: 'a', text: '○ 對' }, { id: 'b', text: '× 不對' }], correctOptionId: 'a', explanationVi: 'Đúng (○): tháng 2/2012 Lâm Hoài Dân lần đầu đưa 雲門2 sang Mỹ biểu diễn.' },
+    { id: 'B4-L2-WB-tf-1', lessonId: L, section: 'reading', type: 'multiple-choice', numberLabel: 'B1', prompt: '閱讀理解 B. 篇章閱讀理解：根據這篇文章，下面的句子對的選「○」，不對的選「×」。\n\n「雲門2」是「雲門舞集」創辦人林懷民在1999年成立的，當時忙著在世界各地表演的林懷民想到「雲門舞集」留在台灣表演的時間越來越少，所以成立了「雲門2」。同樣是雲門，但雲門2卻更有創意、更年輕、更有活力。\n\n已過世的知名舞蹈家羅曼菲曾經擔任「雲門2」首位藝術總監（Artist Director）。羅曼菲在台灣是無人不知，無人不曉的舞者，就讀台大外文系時跟劉鳳學學習舞蹈，畢業以後去紐約，跟著瑪莎葛蘭姆、艾文艾利、荷西李蒙等有名的舞團學習。回國後加入雲門，曾經和舞團到歐美各國表演過。在台北藝術大學教舞教了20年，羅曼菲也培育出許多台灣年輕表演者和創作人才。\n\n2012年2月，林懷民第一次帶「雲門2」和新生代編舞家（choreographer）的作品到美國表演。從2月8日到2月12日在喬伊斯劇院（The Joyce Theater）演出，一共有四位編舞家，四個作品：布拉瑞揚的〈出遊〉、黃翊的〈Ta-Ta for Now〉、鄭宗龍的〈牆〉和伍國柱的〈Tantalus〉。那時「雲門2」的表演讓紐約的觀眾看到了台灣年輕編舞家的活力和實力。', question: '「雲門2」沒有「雲門舞集」年輕、有活力。', options: [{ id: 'a', text: '○ 對' }, { id: 'b', text: '× 不對' }], correctOptionId: 'b', explanationVi: 'Sai (×): đoạn văn nói 雲門2 "更有創意、更年輕、更有活力" hơn 雲門舞集.' },
+    { id: 'B4-L2-WB-tf-2', lessonId: L, section: 'reading', type: 'multiple-choice', numberLabel: 'B2', prompt: '閱讀理解 B. 篇章閱讀理解（同上一篇文章）：對的選「○」，不對的選「×」。', question: '林懷民成立了「雲門2」是因為「雲門舞集」忙著去世界各國表演。', options: [{ id: 'a', text: '○ 對' }, { id: 'b', text: '× 不對' }], correctOptionId: 'a', explanationVi: 'Đúng (○): 雲門舞集 bận biểu diễn khắp thế giới, ở lại Đài Loan biểu diễn ngày càng ít nên ông lập 雲門2.' },
+    { id: 'B4-L2-WB-tf-3', lessonId: L, section: 'reading', type: 'multiple-choice', numberLabel: 'B3', prompt: '閱讀理解 B. 篇章閱讀理解（同上一篇文章）：對的選「○」，不對的選「×」。', question: '羅曼菲過世以前，在台灣知道她的人很少。', options: [{ id: 'a', text: '○ 對' }, { id: 'b', text: '× 不對' }], correctOptionId: 'b', explanationVi: 'Sai (×): bà là "無人不知，無人不曉" ở Đài Loan.' },
+    { id: 'B4-L2-WB-tf-4', lessonId: L, section: 'reading', type: 'multiple-choice', numberLabel: 'B4', prompt: '閱讀理解 B. 篇章閱讀理解（同上一篇文章）：對的選「○」，不對的選「×」。', question: '羅曼菲回國後就加入了「雲門2」。', options: [{ id: 'a', text: '○ 對' }, { id: 'b', text: '× 不對' }], correctOptionId: 'b', explanationVi: 'Sai (×): bà về nước rồi gia nhập 雲門 (雲門舞集), sau đó mới giữ chức giám đốc nghệ thuật đầu tiên của 雲門2.' },
+    { id: 'B4-L2-WB-tf-5', lessonId: L, section: 'reading', type: 'multiple-choice', numberLabel: 'B5', prompt: '閱讀理解 B. 篇章閱讀理解（同上一篇文章）：對的選「○」，不對的選「×」。', question: '2012年2月是「雲門2」第一次去美國表演。', options: [{ id: 'a', text: '○ 對' }, { id: 'b', text: '× 不對' }], correctOptionId: 'a', explanationVi: 'Đúng (○): tháng 2/2012 Lâm Hoài Dân lần đầu đưa 雲門2 sang Mỹ biểu diễn.' },
     // 作業本 V 寫作 — chọn một đề
     {
       id: 'B4-L2-WB-comp-1', lessonId: L, section: 'composition', type: 'composition',

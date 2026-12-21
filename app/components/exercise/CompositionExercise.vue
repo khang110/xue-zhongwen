@@ -31,6 +31,7 @@ const { canSave, saving, savedAtLabel, justSaved, save } = useSavableExercise(
 
 <template>
   <div class="rounded-[28px] border border-paper-line bg-white p-5">
+    <img v-if="exercise.imageSrc" :src="exercise.imageSrc" alt="Tài liệu đọc hiểu" class="mb-3 max-h-[420px] rounded-2xl border border-paper-line">
     <p class="text-sm leading-relaxed text-ink-800">{{ exercise.topicVi }}</p>
 
     <div v-if="requiredVocab.length" class="mt-3">

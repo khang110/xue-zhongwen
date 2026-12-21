@@ -435,7 +435,7 @@ export const lessonB4L1: Lesson = {
 
     // 作業本 IV 閱讀理解 — câu hỏi mở, tự viết
     {
-      id: 'B4-L1-WB-read-1', lessonId: L, section: 'reading', type: 'composition',
+      id: 'B4-L1-WB-read-1', lessonId: L, section: 'reading', type: 'composition', numberLabel: 'A1',
       prompt: '閱讀理解 A. 篇章閱讀理解 · 問題 1',
       topicVi: 'Đoạn văn: Dùng máy tính hoặc điện thoại để chat trên mạng là việc hầu hết người trẻ làm mỗi ngày. Vì phải gõ chữ, để tiết kiệm thời gian, một số cách nói dùng cách đơn giản nhất để diễn đạt, nên những cách nói ngắn gọn này trở thành "ngôn ngữ mạng" (流行語). Một số dùng chú âm (vd: 「ㄏㄤ」hāng = "rất hot"); một số dựa vào phát âm hoặc nghĩa của tiếng Anh/Nhật (vd: 「BJ4」= "不解釋", 「紅豆泥」= "真的嗎？"); một số dùng con số (vd: 「520」= "我愛你"); một số ghép những chữ vốn không liên quan thành nghĩa đặc biệt (vd: 「啾咪」= "tặng bạn một nụ hôn"). Ngày nay các cách nói này không chỉ giới trẻ dùng trên mạng, mà cả tin tức TV, báo chí cũng dùng rất nhiều.\n\nCâu hỏi 1: 為什麼網路上會出現這些流行語？（Vì sao trên mạng lại xuất hiện những cách nói này?）',
       requiredWords: [],
@@ -444,7 +444,7 @@ export const lessonB4L1: Lesson = {
       maxLength: 80
     },
     {
-      id: 'B4-L1-WB-read-2', lessonId: L, section: 'reading', type: 'composition',
+      id: 'B4-L1-WB-read-2', lessonId: L, section: 'reading', type: 'composition', numberLabel: 'A2',
       prompt: '閱讀理解 A. 篇章閱讀理解 · 問題 2',
       topicVi: 'Câu hỏi 2: 請舉幾個在你的國家常常用的網路流行語，並說明一下是什麼意思。（Hãy nêu vài cách nói thịnh hành trên mạng ở nước bạn và giải thích nghĩa.）',
       requiredWords: [],
@@ -453,7 +453,7 @@ export const lessonB4L1: Lesson = {
       maxLength: 100
     },
     {
-      id: 'B4-L1-WB-read-3', lessonId: L, section: 'reading', type: 'composition',
+      id: 'B4-L1-WB-read-3', lessonId: L, section: 'reading', type: 'composition', numberLabel: 'B',
       prompt: '閱讀理解 B. 材料閱讀理解 — 把網路流行語翻成一般的中文',
       topicVi: 'Dựa vào bảng ngôn ngữ mạng trong sách (厂尤 hāng = 很熱門; 厂Y丶 hà = 很喜歡; ㄎㄎ/科科 = tiếng cười; ㄣ = 嗯、對; HIGH = 很興奮; BJ4 = 不解釋; UCCU = 你看看你; GF/BF = 女/男朋友; …der… = …的…; 真假？ = 真的嗎？; 卡哇伊 = …可愛…; 蝦米 = 什麼？; 就醬 = 就這樣; 怎了？ = 怎麼了？; 5201314 / 1314 = 我愛你一生一世; 恐龍 = 反應很慢的人; 美眉 = 漂亮的年輕小姐), hãy viết lại cuộc trò chuyện sau bằng tiếng Trung thông thường:\n\n大明：我跟你說，我很厂Y丶你們班那個叫阿玉的美眉，我覺得她很卡哇伊。我要愛她 1314。\n阿建：真假？（ㄎㄎ）你是說那個高高 der，反應有一點恐龍的阿玉？\n大明：ㄣ。怎了？\n阿建：說真的，我覺得她的個性有點怪怪 der，每次老師問她為什麼沒來上課，她都 BJ4。而且她好像有 BF 了。\n大明：蝦米！那我要找別的 GF 了。\n阿建：UCCU，變得那麼快，還說要愛她 1314。',
       requiredWords: [],

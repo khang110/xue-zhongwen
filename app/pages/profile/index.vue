@@ -3,7 +3,7 @@ import { lessons } from '../../data/lessons'
 import type { Exercise, ExerciseSection } from '../../../types/exercise'
 import type { WorkbookProgressEntry } from '../../../types/workbook'
 import { summarizeSaved } from '../../utils/workbookSaved'
-import { WORKBOOK_SECTION_ORDER, sectionHeading } from '../../utils/exerciseSections'
+import { WORKBOOK_SECTION_ORDER, lessonSections, sectionHeading } from '../../utils/exerciseSections'
 
 const { user, clear } = useUserSession()
 
@@ -18,6 +18,7 @@ interface ExerciseMeta {
   lessonKey: number
   lessonLabel: string
   lessonTitle: string
+  headings: Map<string, string>
   /** tên mẫu ngữ pháp, chỉ có ở bài luyện 練習 */
   context?: string
 }
@@ -25,7 +26,7 @@ const exerciseIndex = new Map<string, ExerciseMeta>()
 /** Số thứ tự (1-based) của bài tập trong mục của nó (hoặc trong điểm ngữ pháp, với 練習). */
 const sectionPosition = new Map<string, number>()
 for (const lesson of lessons) {
-  const base = { lessonKey: lessonSortKey(lesson), lessonLabel: lessonLabel(lesson), lessonTitle: lesson.titleVi }
+  const base = { lessonKey: lessonSortKey(lesson), lessonLabel: lessonLabel(lesson), lessonTitle: lesson.titleVi, headings: new Map(lessonSections(lesson).map((x) => [x.section, x.heading])) }
   for (const section of WORKBOOK_SECTION_ORDER) {
     lesson.workbookExercises
       .filter((ex) => ex.section === section)
@@ -96,13 +97,13 @@ async function load() {
 onMounted(load)
 
 const groups = computed(() => {
-  const byLesson = new Map<number, { label: string; title: string; count: number; bySection: Map<ExerciseSection, ReturnType<typeof toRow>[]> }>()
+  const byLesson = new Map<number, { label: string; title: string; count: number; bySection: Map<ExerciseSection, ReturnType<typeof toRow>[]>; headings: Map<string, string> }>()
   for (const entry of entries.value) {
     const meta = exerciseIndex.get(entry.exerciseId)
     const key = meta?.lessonKey ?? 999
     const section = meta?.exercise.section ?? 'textbook-practice'
     if (!byLesson.has(key)) {
-      byLesson.set(key, { label: meta?.lessonLabel ?? 'Bài đã bị gỡ', title: meta?.lessonTitle ?? '', count: 0, bySection: new Map() })
+      byLesson.set(key, { label: meta?.lessonLabel ?? 'Bài đã bị gỡ', title: meta?.lessonTitle ?? '', count: 0, bySection: new Map(), headings: meta?.headings ?? new Map() })
     }
     const g = byLesson.get(key)!
     g.count += 1
@@ -120,7 +121,7 @@ const groups = computed(() => {
         .filter((section) => g.bySection.has(section))
         .map((section) => ({
           section,
-          label: sectionHeading(section),
+          label: g.headings.get(section) ?? sectionHeading(section),
           rows: g.bySection.get(section)!.sort((a, b) => a.sortKey - b.sortKey)
         }))
     }))

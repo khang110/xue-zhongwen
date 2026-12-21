@@ -22,19 +22,25 @@ export const sectionLabels: Record<ExerciseSection, string> = {
   composition: 'Viết đoạn văn'
 }
 
-/** Số la mã của từng mục workbook đúng như cách sách đánh số (I. Listening ... VII. Composition). */
-const sectionRomanNumerals: Partial<Record<ExerciseSection, string>> = {
-  listening: 'I',
-  pairs: 'II',
-  'fill-write': 'III',
-  'fill-bank': 'IV',
-  reading: 'V',
-  dialogue: 'VI',
-  composition: 'VII'
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+
+/** Quyển 4 xếp 完成對話 trước 閱讀理解; các quyển khác thì ngược lại. */
+export function workbookSectionOrder(lesson: { book?: string }): ExerciseSection[] {
+  if (lesson.book !== 'B4') return WORKBOOK_SECTION_ORDER
+  return ['listening', 'pairs', 'fill-write', 'fill-bank', 'dialogue', 'reading', 'composition']
 }
 
-/** Tiêu đề mục hiển thị đúng kiểu sách, vd "I. Nghe hiểu". Mục không có số la mã (練習) chỉ trả về nhãn. */
+/**
+ * Các mục workbook thực sự có trong bài, đúng thứ tự sách, kèm số la mã đánh theo vị trí
+ * (mỗi bài/quyển có bộ mục khác nhau nên không thể gán cố định số cho từng loại mục).
+ */
+export function lessonSections(lesson: { book?: string; workbookExercises: { section: ExerciseSection }[] }) {
+  return workbookSectionOrder(lesson)
+    .filter((section) => lesson.workbookExercises.some((ex) => ex.section === section))
+    .map((section, i) => ({ section, heading: `${ROMAN[i] ?? i + 1}. ${sectionLabels[section]}` }))
+}
+
+/** Nhãn không số cho mục không thuộc workbook (練習). */
 export function sectionHeading(section: ExerciseSection): string {
-  const numeral = sectionRomanNumerals[section]
-  return numeral ? `${numeral}. ${sectionLabels[section]}` : sectionLabels[section]
+  return sectionLabels[section]
 }
