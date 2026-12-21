@@ -7,7 +7,7 @@ const lessonId = computed(() => String(route.params.id))
 const lesson = computed(() => getLessonById(lessonId.value))
 
 // Thứ tự theo trình tự học: hội thoại → đoạn văn → từ vựng → ngữ pháp → luyện từ → bài tập
-const tabs = [
+const allTabs = [
   { key: 'dialogue', label: 'Hội thoại' },
   { key: 'reading', label: 'Đoạn văn' },
   { key: 'vocab', label: 'Từ vựng' },
@@ -16,8 +16,8 @@ const tabs = [
   { key: 'practice', label: 'Bài tập' }
 ] as const
 
-type TabKey = (typeof tabs)[number]['key']
-const tabKeys = tabs.map((t) => t.key) as readonly string[]
+type TabKey = (typeof allTabs)[number]['key']
+const tabKeys = allTabs.map((t) => t.key) as readonly string[]
 // Tab nằm trên URL (?tab=grammar) để tải lại trang hoặc bấm Back vẫn giữ đúng chỗ.
 // Liên kết từ trang khác (#vocab-…) mở thẳng tab Từ vựng.
 function initialTab(): TabKey {
@@ -25,6 +25,13 @@ function initialTab(): TabKey {
   if (tabKeys.includes(q)) return q as TabKey
   return route.hash.startsWith('#vocab-') ? 'vocab' : 'dialogue'
 }
+const isDaily = computed(() => lesson.value?.book === 'DL')
+// Bài giao tiếp: "Ngữ pháp" thành "Mẫu câu"; ẩn tab Đoạn văn khi bài không có đoạn văn.
+const tabs = computed(() =>
+  allTabs
+    .filter((t) => t.key !== 'reading' || !!lesson.value?.shortReading)
+    .map((t) => (isDaily.value && t.key === 'grammar' ? { ...t, label: 'Mẫu câu' } : t))
+)
 const activeTab = ref<TabKey>(initialTab())
 function selectTab(key: TabKey) {
   activeTab.value = key
@@ -88,7 +95,7 @@ const vocab2 = computed(() => lesson.value?.vocab.filter((v) => v.group === 'voc
 const vocabParts = computed(() => {
   const phrases = lesson.value?.phrases ?? []
   const parts = [
-    { key: 'vocab1', title: '生詞一', titleVi: 'Từ vựng phần 1', vocab: vocab1.value, phrases: phrases.filter((p) => p.group !== 'vocab2') },
+    { key: 'vocab1', title: isDaily.value ? '詞彙' : '生詞一', titleVi: isDaily.value ? 'Từ vựng' : 'Từ vựng phần 1', vocab: vocab1.value, phrases: phrases.filter((p) => p.group !== 'vocab2') },
     { key: 'vocab2', title: '生詞二', titleVi: 'Từ vựng phần 2', vocab: vocab2.value, phrases: phrases.filter((p) => p.group === 'vocab2') }
   ]
   return parts.filter((p) => p.vocab.length || p.phrases.length)

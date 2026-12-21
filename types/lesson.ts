@@ -2,8 +2,8 @@ import type { VocabItem } from './vocab'
 import type { GrammarPoint } from './grammar'
 import type { Exercise } from './exercise'
 
-/** Quyển giáo trình: B3 = 當代中文課程 3, B4 = 當代中文課程 4 */
-export type BookId = 'B3' | 'B4'
+/** Quyển giáo trình: B3 = 當代中文課程 3, B4 = 當代中文課程 4, DL = Giao tiếp hằng ngày (tình huống đời sống, không thuộc sách) */
+export type BookId = 'B3' | 'B4' | 'DL'
 
 export interface LessonMeta {
   /** vd "L1" (quyển 3) hoặc "B4-L1" (quyển 4) */

@@ -167,7 +167,7 @@ const shelves = computed(() =>
           @click="selectedBook = shelf.book.id"
         >
           {{ shelf.book.titleVi }}
-          <span class="ml-1 font-hanzi text-[13px] font-medium opacity-80">{{ shelf.book.titleZh.replace('當代中文課程 ', '第') }}冊</span>
+          <span class="ml-1 font-hanzi text-[13px] font-medium opacity-80">{{ shelf.book.shortLabel }}</span>
         </button>
       </div>
 

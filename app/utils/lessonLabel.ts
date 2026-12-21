@@ -7,10 +7,13 @@ export function bookOf(lesson: { book?: BookId }): BookId {
 
 /** Nhãn hiển thị: "Bài 5" (quyển 3) hoặc "Q4 · Bài 5" (quyển 4). */
 export function lessonLabel(lesson: { number: number; book?: BookId }): string {
-  return bookOf(lesson) === 'B3' ? `Bài ${lesson.number}` : `Q4 · Bài ${lesson.number}`
+  const book = bookOf(lesson)
+  if (book === 'B3') return `Bài ${lesson.number}`
+  return book === 'B4' ? `Q4 · Bài ${lesson.number}` : `Giao tiếp · ${lesson.number}`
 }
 
 /** Khoá sắp xếp tăng dần theo quyển rồi theo số bài. */
 export function lessonSortKey(lesson: { number: number; book?: BookId }): number {
-  return (bookOf(lesson) === 'B3' ? 0 : 100) + lesson.number
+  const offset = { B3: 0, B4: 100, DL: 200 }[bookOf(lesson)]
+  return offset + lesson.number
 }

@@ -13,6 +13,7 @@ import { lesson10 } from './lesson-10'
 import { lesson11 } from './lesson-11'
 import { lesson12 } from './lesson-12'
 import { book4Lessons } from './book4'
+import { dailyLessons } from './daily'
 
 const rawLessons: Lesson[] = [
   lesson01,
@@ -27,7 +28,8 @@ const rawLessons: Lesson[] = [
   lesson10,
   lesson11,
   lesson12,
-  ...book4Lessons
+  ...book4Lessons,
+  ...dailyLessons
 ]
 
 export const lessons: Lesson[] = rawLessons.map((lesson) => ({
@@ -40,11 +42,14 @@ export interface BookInfo {
   titleZh: string
   titleVi: string
   level?: string
+  /** nhãn ngắn trên tab quyển (trang chủ) */
+  shortLabel: string
 }
 
 export const books: BookInfo[] = [
-  { id: 'B3', titleZh: '當代中文課程 3', titleVi: 'Quyển 3', level: 'TOCFL B1' },
-  { id: 'B4', titleZh: '當代中文課程 4', titleVi: 'Quyển 4' }
+  { id: 'B3', titleZh: '當代中文課程 3', titleVi: 'Quyển 3', level: 'TOCFL B1', shortLabel: '第3冊' },
+  { id: 'B4', titleZh: '當代中文課程 4', titleVi: 'Quyển 4', shortLabel: '第4冊' },
+  { id: 'DL', titleZh: '生活華語', titleVi: 'Giao tiếp hằng ngày', level: 'Tình huống đời sống · B1', shortLabel: '生活' }
 ]
 
 export function getLessonsByBook(book: BookId): Lesson[] {

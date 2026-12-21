@@ -48,6 +48,24 @@ function setRate(r: number) {
   if (audioEl.value) audioEl.value.playbackRate = r
 }
 
+// Một số server tĩnh không hỗ trợ HTTP Range nên không tua được khi stream.
+// Tải cả file thành blob để thanh tua luôn hoạt động; lỗi thì dùng URL gốc.
+const audioUrl = ref(props.exercise.audioSrc)
+let objectUrl: string | null = null
+onMounted(async () => {
+  try {
+    const res = await fetch(props.exercise.audioSrc)
+    if (!res.ok) return
+    objectUrl = URL.createObjectURL(await res.blob())
+    audioUrl.value = objectUrl
+  } catch {
+    // giữ URL gốc
+  }
+})
+onBeforeUnmount(() => {
+  if (objectUrl) URL.revokeObjectURL(objectUrl)
+})
+
 const transcriptOpen = ref(false)
 const transcriptPinyin = computed(() => (transcriptOpen.value ? toPinyinText(props.exercise.transcript) : ''))
 
@@ -74,7 +92,7 @@ function optionState(itemId: string, itemAnswer: string, optionId: string) {
     <p v-if="exercise.prompt" class="mb-3 text-sm leading-relaxed text-ink-600">{{ exercise.prompt }}</p>
 
     <div class="flex flex-wrap items-center gap-3">
-      <audio ref="audioEl" :src="exercise.audioSrc" controls preload="none" class="h-9 min-w-0 flex-1" />
+      <audio ref="audioEl" :src="audioUrl" controls preload="auto" @loadedmetadata="audioEl && (audioEl.playbackRate = rate)" class="h-9 min-w-0 flex-1" />
       <div class="flex shrink-0 items-center gap-1">
         <button
           v-for="r in RATES"
