@@ -899,5 +899,18 @@ export const CHAR_GLOSS: Record<string, string> = {
   料: "nguyên liệu",
   掃: "quét",
   碼: "mã, số",
-  付: "trả"
+  付: "trả",
+  冒: "bốc lên, cảm (冒)",
+  喉: "họng",
+  嚨: "họng",
+  鼻: "mũi",
+  拉: "kéo",
+  肚: "bụng",
+  局: "cục, cơ quan",
+  箋: "tờ giấy, thẻ",
+  錠: "viên (thuốc)",
+  囊: "túi, nang",
+  健: "khỏe, kiện",
+  息: "hơi thở, nghỉ",
+  痠: "nhức mỏi"
 }
