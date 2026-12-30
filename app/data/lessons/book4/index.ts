@@ -1,6 +1,7 @@
 import type { Lesson } from '../../../../types/lesson'
 import { lessonB4L1 } from './lesson-01'
 import { lessonB4L2 } from './lesson-02'
+import { lessonB4L3 } from './lesson-03'
 
 function stubLesson(
   number: number,
@@ -29,7 +30,7 @@ function stubLesson(
 export const book4Lessons: Lesson[] = [
   lessonB4L1,
   lessonB4L2,
-  stubLesson(3, '雲端科技', '云端科技', 'Yúnduān kējì', 'Công nghệ đám mây'),
+  lessonB4L3,
   stubLesson(4, '床該擺哪裡？', '床该摆哪里？', 'Chuáng gāi bǎi nǎlǐ?', 'Giường nên đặt ở đâu?'),
   stubLesson(5, '有夢最美', '有梦最美', 'Yǒu mèng zuì měi', 'Có ước mơ là đẹp nhất'),
   stubLesson(6, '天搖地動', '天摇地动', 'Tiān yáo dì dòng', 'Trời rung đất chuyển'),

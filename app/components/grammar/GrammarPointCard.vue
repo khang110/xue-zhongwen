@@ -13,15 +13,17 @@ defineProps<{
       <h3 class="font-hanzi text-[28px] font-bold text-ink-800">{{ point.pattern }}</h3>
     </header>
 
-    <p class="mt-3 text-base leading-relaxed text-ink-800">{{ point.functionVi }}</p>
+    <div class="mt-3 grid gap-3 lg:grid-cols-2 lg:items-start lg:gap-6">
+      <div class="min-w-0">
+        <p class="text-base leading-relaxed text-ink-800">{{ point.functionVi }}</p>
 
-    <div class="mt-3">
-      <GrammarExampleList :examples="point.examples" />
-    </div>
+        <div v-if="point.usageNotesVi" class="mt-3 border-t border-ink-100 pt-3">
+          <p class="mb-1 text-xs font-medium uppercase tracking-wide text-ink-400">Cách dùng &amp; lưu ý</p>
+          <p class="whitespace-pre-line text-sm leading-relaxed text-ink-600">{{ point.usageNotesVi }}</p>
+        </div>
+      </div>
 
-    <div v-if="point.usageNotesVi" class="mt-3 border-t border-ink-100 pt-3">
-      <p class="mb-1 text-xs font-medium uppercase tracking-wide text-ink-400">Cách dùng &amp; lưu ý</p>
-      <p class="whitespace-pre-line text-sm leading-relaxed text-ink-600">{{ point.usageNotesVi }}</p>
+      <GrammarExampleList class="min-w-0" :examples="point.examples" />
     </div>
 
     <details v-if="point.exercises.length" class="mt-3 border-t border-ink-100 pt-3">

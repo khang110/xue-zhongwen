@@ -52,6 +52,12 @@ function alignPinyin(simplified: string, bookPinyin: string): (string | undefine
   const out: (string | undefined)[] = []
   const whole = pinyin(simplified, { toneType: 'symbol', type: 'array' })
   for (let i = 0; i < chars.length; i++) {
+    // âm nhi hoá: sách ghi "mótèr", chữ 儿 chỉ góp âm "r"
+    if (chars[i] === '儿' && /^r(?![aeiouāáǎàēéěèīíǐìōóǒòūúǔù])/.test(rest)) {
+      out.push('r')
+      rest = rest.slice(1)
+      continue
+    }
     const cands = [whole[i], ...(pinyin(chars[i]!, { toneType: 'symbol', type: 'array', multiple: true }) as string[])].filter(
       (c): c is string => !!c
     )
